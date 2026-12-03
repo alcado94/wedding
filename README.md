@@ -20,6 +20,20 @@ npm run preview
 
 La web estática se genera en `dist/`.
 
+## Tira de fotomatón
+
+`src/components/PhotoStripArtwork.astro` define el marco, las tres ventanas y el corazón
+en SVG. Los retratos vectoriales están en `PhotoStripPortrait.astro`. Para sustituirlos
+por fotos, coloca los archivos en `public/` y pasa sus rutas desde `src/pages/index.astro`:
+
+```astro
+<PhotoStripArtwork photos={['/novios-1.webp', null, '/novios-3.webp']} description="Tira con tres retratos de A&A y un corazón al pie." />
+```
+
+Cada posición acepta una ruta o `null` para conservar el dibujo. Las fotos se ajustan
+al centro y se recortan dentro de su ventana sin deformarse. La animación de entrada
+usa GSAP y la tira se muestra completa con movimiento reducido o sin JavaScript.
+
 ## RSVP con Google Sheets
 
 El formulario permite indicar asistencia, menú especial y uso del bus, además de

@@ -1,0 +1,99 @@
+---
+import PhotoStripPortrait from './PhotoStripPortrait.astro';
+
+interface Props {
+  photos?: [string | null, string | null, string | null];
+  description?: string;
+}
+
+const {
+  photos = [null, null, null],
+  description = 'Tres retratos a tinta granate: la pareja se besa en el primero y posa abrazada en los otros dos. Un corazón remata la tira.',
+} = Astro.props;
+
+// Positions follow the 736 × 1308 reference, including its original paper margins.
+const panels = [
+  { panel: 1, x: 277, y: 249, width: 184, height: 194, frame: 'M279 255 C280 248 290 252 300 252 C320 253 343 253 363 252 C385 251 395 254 415 253 C431 252 449 250 456 253 C460 255 459 267 459 277 C460 300 461 322 459 343 C458 363 460 391 459 407 C460 418 461 429 457 439 C451 442 437 440 424 442 C399 441 382 442 363 440 C339 441 326 441 304 439 C288 438 280 440 278 432 C277 419 279 402 278 385 C277 357 278 335 278 311 C277 292 279 270 279 255Z' },
+  { panel: 2, x: 278, y: 464, width: 183, height: 193, frame: 'M280 468 C292 467 307 465 321 466 C336 468 347 469 363 468 C379 468 393 465 409 468 C428 470 447 468 455 468 C462 468 459 477 459 488 C458 503 460 518 459 535 C457 554 458 569 459 584 C460 604 458 621 459 637 L458 654 C442 656 427 654 409 655 C389 655 374 653 361 653 C344 655 330 655 316 654 C301 652 289 654 280 651 C282 631 279 611 279 593 C280 572 280 556 279 541 C277 520 280 508 279 492 C279 481 279 473 280 468Z' },
+  { panel: 3, x: 280, y: 677, width: 185, height: 191, frame: 'M282 681 C286 678 294 679 304 679 C322 678 333 678 349 679 C364 680 381 679 397 679 C416 681 434 677 451 678 C459 678 461 679 461 688 C463 704 461 718 462 732 C463 752 462 771 463 790 C464 811 463 831 464 843 L465 867 C450 867 433 868 415 867 C397 865 378 867 362 866 C344 865 328 865 309 866 C299 866 290 866 284 864 C284 851 282 836 283 819 C284 802 281 782 282 765 C281 746 281 731 282 716 C283 703 278 689 282 681Z' },
+] as const;
+---
+
+<section class="photo-strip" id="fotomaton" aria-label="Tira de fotomatón">
+  <svg class="artwork" width="736" height="1308" viewBox="0 0 736 1308" role="img" aria-labelledby="photo-strip-title photo-strip-description" xmlns="http://www.w3.org/2000/svg">
+    <title id="photo-strip-title">A&amp;A · Tira de fotomatón</title>
+    <desc id="photo-strip-description">{description}</desc>
+    <defs>
+      {panels.map(({ panel, frame, x, y, width, height }) => (
+        <>
+          <path id={`photo-strip-frame-${panel}`} d={frame} />
+          <clipPath id={`photo-strip-window-${panel}`}>
+            <use href={`#photo-strip-frame-${panel}`} />
+          </clipPath>
+          <clipPath id={`photo-strip-reveal-${panel}`}>
+            <rect data-draw-reveal={panel} x={x} y={y} width={width} height={height} />
+          </clipPath>
+        </>
+      ))}
+    </defs>
+    <path class="frame" data-draw-outline d="M243.5 216.5 C279 216.8 315 216.4 351 217.8 C397 219.7 444 217.4 490.2 219.2 L490.5 441 C490 517 490.4 589 490.5 654 C490.4 740 490.8 814 492 884 C492.8 956 492.7 1032 492.3 1092.8 Q492 1094.4 489 1094 C455 1093.1 421 1092.2 386 1092.1 C344 1092 300 1090.9 255.5 1089.1 Q252.2 1088.9 252.3 1085.5 C250.4 996 249.5 902 248.5 812 C247.7 735 246.8 662 246 583 C245.2 503 244.9 421 244.5 346 C244 300 244.5 259 243.5 216.5Z" />
+    {panels.map(({ panel, x, y, width, height }, index) => (
+      <g data-photo-panel={panel}>
+        <g clip-path={`url(#photo-strip-window-${panel})`}>
+          <g clip-path={`url(#photo-strip-reveal-${panel})`}>
+            {photos[index] ? (
+              <image href={photos[index]} x={x} y={y} width={width} height={height} preserveAspectRatio="xMidYMid slice" />
+            ) : (
+              <PhotoStripPortrait panel={panel} />
+            )}
+          </g>
+        </g>
+        <use class="frame" data-draw-frame href={`#photo-strip-frame-${panel}`} />
+      </g>
+    ))}
+    <g data-draw-heart>
+      <path d="M375 937 C378 928 382 917 389 919 C396 920 398 927 394 938 C390 951 379 966 374 978 C371 984 367 982 364 976 C361 967 358 955 356 942 C354 930 355 921 362 919 C368 918 373 926 375 937Z" />
+      <path class="heart-ink" d="M362 926 C358 933 363 948 363 954 M364 927 C370 933 369 944 372 950 M388 926 C384 929 381 937 380 941 M391 927 C391 935 385 944 381 950 M365 955l2 7m3-2 2 5m-4 3 2 5m4-18 2-3m3 5-2 4" />
+    </g>
+  </svg>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const artwork = document.querySelector<SVGSVGElement>('#fotomaton svg');
+    // Keep the complete SVG visible on a restored scroll position or without an observer.
+    if (!artwork || !('IntersectionObserver' in window) || artwork.getBoundingClientRect().top < window.innerHeight * .9) return;
+
+    const outline = artwork.querySelector<SVGPathElement>('[data-draw-outline]')!;
+    const frames = artwork.querySelectorAll<SVGUseElement>('[data-draw-frame]');
+    const reveals = artwork.querySelectorAll<SVGRectElement>('[data-draw-reveal]');
+    const heart = artwork.querySelector<SVGGElement>('[data-draw-heart]')!;
+    const length = outline.getTotalLength();
+    const animation = gsap.timeline({ paused: true, defaults: { ease: 'power1.inOut' } });
+
+    animation.fromTo(outline, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 1.05 });
+    reveals.forEach((rect, index) => {
+      animation.fromTo(frames[index], { opacity: 0 }, { opacity: 1, duration: .3 }, .42 + index * .35);
+      animation.fromTo(rect, { attr: { height: 0 } }, { attr: { height: rect.height.baseVal.value }, duration: .55 }, .48 + index * .35);
+    });
+    animation.fromTo(heart, { opacity: 0 }, { opacity: 1, duration: .4 }, 1.55);
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      animation.play();
+    }, { rootMargin: '0px 0px -12% 0px' });
+    observer.observe(artwork);
+
+    return () => observer.disconnect();
+  });
+</script>
+
+<style>
+  .photo-strip { --photo-strip-paper: #e4dcd1; color: #861b20; background: var(--photo-strip-paper); }
+  .artwork { display: block; width: min(100%, 736px); height: auto; margin-inline: auto; fill: currentColor; }
+  .frame { fill: none; stroke: currentColor; stroke-width: 3.65; stroke-linecap: round; stroke-linejoin: round; }
+  .heart-ink { fill: none; stroke: var(--photo-strip-paper); stroke-width: 1; stroke-linecap: round; opacity: .75; }
+</style>
