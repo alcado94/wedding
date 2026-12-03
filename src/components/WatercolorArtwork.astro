@@ -2,29 +2,12 @@
 const artworkUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/acuarela-castillo.webp`;
 ---
 
-<section class="watercolor" id="acuarela" aria-labelledby="acuarela-title" data-watercolor>
-  <header class="watercolor-heading">
-    <p>Ilustración en acuarela</p>
-    <h2 id="acuarela-title">El castillo junto al mar</h2>
-  </header>
-
+<section class="watercolor" id="acuarela" aria-label="Acuarela del parador" data-watercolor>
   <figure class="watercolor-stage" data-watercolor-stage>
     <img src={artworkUrl} width="1586" height="992" loading="lazy" decoding="async"
       alt="Acuarela de un castillo de piedra junto al mar, con un paseo ajardinado y vegetación en primer plano." />
     <canvas aria-hidden="true" width="1586" height="992"></canvas>
   </figure>
-
-  <div class="watercolor-actions">
-    <button class="watercolor-control" type="button" data-watercolor-control hidden>
-      <svg class="replay-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-        <path d="M4 10a6 6 0 1 1 1.65 4.12M4 5.5V10h4.5" />
-      </svg>
-      <svg class="finish-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-        <path d="m4.5 10 3.5 3.5 7.5-7" />
-      </svg>
-      <span>Volver a pintar</span>
-    </button>
-  </div>
 </section>
 
 <script>
@@ -35,28 +18,11 @@ const artworkUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/acuarela-cast
 <style>
   .watercolor {
     --paper: #fdfaf7;
-    --ink: #5c0016;
     color-scheme: light;
     background: var(--paper);
-    color: var(--ink);
-    text-align: center;
     padding-block: clamp(2.5rem, 6vw, 5.75rem) clamp(2rem, 5vw, 4rem);
     margin-block: clamp(1.75rem, 5vw, 4.5rem);
     scroll-margin-top: 1rem;
-  }
-  .watercolor-heading { padding-inline: 1rem; margin-bottom: clamp(.85rem, 2.4vw, 2rem); }
-  .watercolor-heading p {
-    margin: 0 0 .65rem;
-    font-size: .69rem;
-    font-weight: 600;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-  }
-  .watercolor-heading h2 {
-    margin: 0;
-    font: normal clamp(2rem, 5.5vw, 4.35rem)/1.05 Georgia, 'Times New Roman', serif;
-    letter-spacing: -.04em;
-    text-wrap: balance;
   }
   .watercolor-stage {
     position: relative;
@@ -76,32 +42,8 @@ const artworkUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/acuarela-cast
   .watercolor:is([data-state='waiting'], [data-state='painting']) img { opacity: 0; }
   .watercolor[data-state='painting'] .watercolor-stage canvas { visibility: visible; }
 
-  .watercolor-actions { min-height: 44px; margin-top: clamp(.6rem, 1.9vw, 1.5rem); }
-  .watercolor-control {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .55rem;
-    min-width: 13.5rem;
-    min-height: 44px;
-    padding: .5rem 1rem;
-    border: 1px solid rgb(92 0 22 / 26%);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    font-size: .83rem;
-    cursor: pointer;
-  }
-  .watercolor-control:hover { background: rgb(92 0 22 / 6%); }
-  .watercolor-control:focus-visible { outline-color: var(--ink); }
-  .watercolor-control svg { width: 1.05rem; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  .finish-icon, .watercolor[data-state='painting'] .replay-icon { display: none; }
-  .watercolor[data-state='painting'] .finish-icon { display: block; }
-
   @media (prefers-reduced-motion: reduce) {
     .watercolor:is([data-state='waiting'], [data-state='painting']) img { opacity: 1; }
     .watercolor[data-state='painting'] .watercolor-stage canvas { visibility: hidden; }
-    .watercolor-actions { display: none; }
   }
 </style>

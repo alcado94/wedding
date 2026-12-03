@@ -1,37 +1,31 @@
 import { expect, test } from '@playwright/test';
 
-test('the watercolor paints on arrival, then can be replayed and skipped', async ({ page }) => {
+test('the watercolor paints on arrival and shows the finished image without titles or controls', async ({ page }) => {
   await page.goto('/');
-  const section = page.getByRole('region', { name: 'El castillo junto al mar' });
+  const section = page.getByRole('region', { name: 'Acuarela del parador' });
   const image = section.getByRole('img', { name: /castillo de piedra/ });
   const canvas = section.locator('canvas');
 
   await expect(canvas).toBeHidden();
+  await expect(section.getByRole('heading')).toHaveCount(0);
+  await expect(section.getByText('Ilustración en acuarela')).toHaveCount(0);
   await section.locator('figure').scrollIntoViewIfNeeded();
-  const skip = section.getByRole('button', { name: 'Ver ilustración completa' });
-  await expect(skip).toBeVisible();
   await expect(canvas).toBeVisible();
+  await expect(section.getByRole('button')).toHaveCount(0);
   await expect.poll(() => canvas.evaluate((layer) => {
     // Sample the sunlit part of the tower: it starts as unpainted paper.
     return layer.getContext('2d')?.getImageData(240, 318, 1, 1).data[3] ?? 0;
   })).toBeGreaterThan(180);
 
-  const replay = section.getByRole('button', { name: 'Volver a pintar' });
-  await expect(replay).toBeVisible({ timeout: 10_000 });
   await expect(canvas).toBeHidden();
   await expect(image).toHaveCSS('opacity', '1');
-  await replay.focus();
-  await page.keyboard.press('Enter');
-  await expect(skip).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(replay).toBeFocused();
-  await expect(canvas).toBeHidden();
+  await expect(section.getByRole('button')).toHaveCount(0);
 });
 
 test('reduced motion shows the complete, uncropped original', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#acuarela');
-  const section = page.getByRole('region', { name: 'El castillo junto al mar' });
+  const section = page.getByRole('region', { name: 'Acuarela del parador' });
   const image = section.getByRole('img', { name: /castillo de piedra/ });
 
   await image.scrollIntoViewIfNeeded();
@@ -50,7 +44,7 @@ test('pencil and washes reveal the original pixels throughout the animation', as
   await page.goto('/#acuarela');
   const stage = page.locator('#acuarela figure');
   await stage.evaluate((figure) => figure.scrollIntoView({ behavior: 'instant', block: 'center' }));
-  await expect(page.getByRole('button', { name: 'Ver ilustración completa' })).toBeVisible();
+  await expect(stage.locator('canvas')).toBeVisible();
   await expect(stage.locator('svg')).toHaveCount(0);
 
   let previousTime = 0;

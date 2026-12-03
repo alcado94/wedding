@@ -139,9 +139,7 @@ export function initWatercolor(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>('[data-watercolor-stage]');
   const image = stage?.querySelector('img');
   const canvas = stage?.querySelector('canvas');
-  const button = root.querySelector<HTMLButtonElement>('[data-watercolor-control]');
-  const label = button?.querySelector('span');
-  if (!stage || !image || !canvas || !button || !label) return;
+  if (!stage || !image || !canvas) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ctx = canvas.getContext('2d');
@@ -151,16 +149,12 @@ export function initWatercolor(root: HTMLElement) {
   const pencilCtx = pencilProgress.getContext('2d');
   if (!ctx || !washCtx || !pencilCtx) return;
 
-  let paintMasks: ReturnType<typeof prepareMasks> | undefined;
-  let pencilMask: HTMLCanvasElement | undefined;
   let observer: IntersectionObserver | undefined;
   let frame = 0;
-  let loaded = false;
 
   const finish = () => {
     cancelAnimationFrame(frame);
     root.dataset.state = 'complete';
-    label.textContent = 'Volver a pintar';
   };
 
   const render = (time: number, updateMasks: ReturnType<typeof prepareMasks>, pencil: HTMLCanvasElement) => {
@@ -183,17 +177,15 @@ export function initWatercolor(root: HTMLElement) {
     let updateMasks: ReturnType<typeof prepareMasks>;
     let pencil: HTMLCanvasElement;
     try {
-      pencil = pencilMask ??= extractPencilMask(image);
-      updateMasks = paintMasks ??= prepareMasks(washCtx, pencilCtx);
+      pencil = extractPencilMask(image);
+      updateMasks = prepareMasks(washCtx, pencilCtx);
       render(0, updateMasks, pencil);
     } catch {
       finish();
-      button.hidden = true;
       return;
     }
 
     root.dataset.state = 'painting';
-    label.textContent = 'Ver ilustración completa';
     const start = performance.now();
     const tick = (now: number) => {
       const progress = (now - start) / PLAYBACK_DURATION_MS;
@@ -206,25 +198,15 @@ export function initWatercolor(root: HTMLElement) {
     frame = requestAnimationFrame(tick);
   };
 
-  button.addEventListener('click', () => {
-    if (motion.matches) return;
-    if (root.dataset.state === 'painting') finish();
-    else play();
-  });
-
   motion.addEventListener('change', () => {
     if (motion.matches) {
       observer?.disconnect();
       finish();
     }
-    button.hidden = !loaded || motion.matches;
   });
 
   const ready = () => {
-    if (!image.naturalWidth || !root.isConnected) return;
-    loaded = true;
-    if (motion.matches) return;
-    button.hidden = false;
+    if (!image.naturalWidth || !root.isConnected || motion.matches) return;
     if ('IntersectionObserver' in window) {
       root.dataset.state = 'waiting';
       observer = new IntersectionObserver(([entry]) => {
