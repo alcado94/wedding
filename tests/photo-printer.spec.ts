@@ -10,7 +10,7 @@ const paperBounds = (paper: Locator) => paper.evaluate((element) => {
   };
 });
 
-test('the square photobooth shot feeds the sheet through the slot and lands it in the tray', async ({ page }) => {
+test('the plaque sits above the photobooth tray as it prints and collects the sheet', async ({ page }) => {
   let releaseImage!: () => void;
   const pendingImage = new Promise<void>((resolve) => { releaseImage = resolve; });
   await page.route('**/_astro/*.webp', async (route) => {
@@ -20,12 +20,15 @@ test('the square photobooth shot feeds the sheet through the slot and lands it i
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const printer = page.getByRole('region', { name: 'Recogida de fotos' });
-  const shot = printer.getByRole('img', { name: /Cajetín metálico/ });
-  const paper = shot.locator('[data-paper-feed]');
+  const plaque = printer.getByText('Welcome to our wedding', { exact: true });
+  const tray = printer.getByRole('img', { name: /Cajetín metálico/ });
+  const paper = tray.locator('[data-paper-feed]');
   await expect(printer).toHaveAttribute('data-print-state', 'waiting');
-  const { width, height } = (await shot.boundingBox())!;
-  expect(width).toBeLessThanOrEqual(page.viewportSize()!.width);
-  expect(width).toBeCloseTo(height, 1);
+  await expect(plaque).toBeInViewport({ ratio: 1 });
+  const label = (await plaque.boundingBox())!;
+  const opening = (await tray.boundingBox())!;
+  expect(label.y + label.height).toBeLessThan(opening.y);
+  expect(label.x + label.width / 2).toBeCloseTo(opening.x + opening.width / 2, 1);
   expect((await paperBounds(paper)).visibleFraction).toBe(0);
 
   releaseImage();
@@ -54,7 +57,9 @@ test.describe('without JavaScript', () => {
 
   test('the complete print is already in the tray', async ({ page }) => {
     await page.goto('/');
-    const paper = page.getByRole('region', { name: 'Recogida de fotos' }).locator('[data-paper-feed]');
+    const printer = page.getByRole('region', { name: 'Recogida de fotos' });
+    const paper = printer.locator('[data-paper-feed]');
+    await expect(printer.getByText('Welcome to our wedding')).toBeVisible();
     await expect(paper).toBeVisible();
     expect(await paperBounds(paper)).toEqual({ visibleFraction: 1, inside: true });
   });

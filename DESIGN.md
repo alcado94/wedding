@@ -52,7 +52,7 @@ Al trasladar los marfiles translúcidos a Figma u otra herramienta, conserva el 
 | Zona | Medidas y comportamiento |
 | --- | --- |
 | Márgenes de página | Espacio arriba y abajo de al menos `24 px`, respetando los *safe-area insets*. Portada y RSVP tienen márgenes laterales de `24 px`, o `12 px` hasta `480 px`, también sujetos a la zona segura. |
-| Cajetín | Escena cuadrada de hasta `704 px`, limitada por el ancho y la altura del viewport. La bandeja ocupa el `91%` de la altura del encuadre. |
+| Cajetín | Escena de hasta `736 px`, cuadrada en escritorio y vertical en móvil estrecho. La chapa queda centrada sobre la bandeja y mide el `75%` de su ancho. |
 | Portada | Contenedor flex centrado en ambos ejes, altura mínima `calc(100svh - 48px)` y `24 px` de relleno inferior. Monograma con ancho `min(100%, 640px)`, altura natural y máximo `calc(100svh - 120px)`. |
 | Fotomatón y lámina | La superficie de papel ocupa todo el ancho. Cada SVG se centra con ancho `min(100%, 736px)` y altura proporcional. Los márgenes del dibujo forman parte del arte: no recortar ni redistribuir como tarjetas. |
 | Acuarela | Ancho del escenario `min(calc(100% - clamp(1rem, 6vw, 6rem)), 1586px)`. Relleno superior `clamp(2.5rem, 6vw, 5.75rem)`, inferior `clamp(2rem, 5vw, 4rem)` y margen vertical `clamp(1.75rem, 5vw, 4.5rem)`. Imagen completa, sin recorte. |
@@ -97,6 +97,8 @@ Los tamaños de SVG indicados abajo son **unidades del `viewBox`**, no dimension
 **Recursos editables:** los 14 motivos viven en [su carpeta de componentes](src/components/wedding-illustrations/) y se posicionan en un único plano SVG. El fotomatón usa tres retratos vectoriales; si se sustituyen, cada ventana admite una foto o `null`, mantiene el recorte centrado sin deformación (`xMidYMid slice`) y conserva el marco y el corazón. Se debe actualizar la descripción accesible al cambiar los retratos. La [acuarela original](public/acuarela-castillo.webp) se carga de forma diferida; la ubicación de las veladuras está vinculada a esa imagen y necesita revisarse si se cambia la composición. Los SVG tienen título y descripción accesible; el lienzo es decorativo para lectores de pantalla y la imagen tiene texto alternativo.
 
 **Fotos del cajetín:** los [WebP de impresión](public/fotomaton/) están en orden de arriba abajo: salida con confeti, abrazo con ramo y beso en el andén. Cada archivo se prepara a `414 × 432 px` con un recorte propio, sin los indicadores de las capturas, y las tres fotos se muestran en blanco y negro. Las rutas y la descripción accesible se editan en [la página principal](src/pages/index.astro).
+
+**Chapa del cajetín:** [la textura WebP](public/fotomaton/chapa.webp) conserva el metal de la referencia `4.png`. El mensaje se muestra como texto HTML y se edita con `plaqueText` en [la página principal](src/pages/index.astro). Si cambias de idioma, ajusta también `plaqueLanguage`.
 
 ## 7. Herramientas, fuentes y renders de referencia
 

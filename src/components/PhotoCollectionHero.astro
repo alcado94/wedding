@@ -4,8 +4,16 @@ import type { ComponentProps } from 'astro/types';
 import tray from '../../Diseño sin título.png';
 import PhotoStripPrint from './PhotoStripPrint.astro';
 
-type Props = Pick<ComponentProps<typeof PhotoStripPrint>, 'photos' | 'description'>;
-const { photos, description = 'Una tira de tres retratos de A&A con un corazón al pie.' } = Astro.props;
+type Props = Pick<ComponentProps<typeof PhotoStripPrint>, 'photos' | 'description'> & {
+  plaqueText: string;
+  plaqueLanguage?: string;
+};
+const {
+  photos,
+  description = 'Una tira de tres retratos de A&A con un corazón al pie.',
+  plaqueText,
+  plaqueLanguage,
+} = Astro.props;
 ---
 
 <section class="photo-collection" data-photo-printer aria-label="Recogida de fotos">
@@ -20,16 +28,26 @@ const { photos, description = 'Una tira de tres retratos de A&A con un corazón 
       }, 1800);
     })();
   </script>
-  <div class="scene" role="img" aria-label={`Cajetín metálico de fotomatón. ${description}`}>
-    <div class="tray" data-print-tray>
-      <Image class="metal" src={tray} format="webp" quality={88} loading="eager" fetchpriority="high" alt="" />
-      <div class="aperture" aria-hidden="true">
-        <div class="contact-shadow" data-paper-contact></div>
-        <div class="paper-feed" data-paper-feed>
-          <PhotoStripPrint id="hero-print" {photos} physical />
+  <div class="scene">
+    <div class="assembly">
+      <div class="plaque">
+        <div class="plaque-face">
+          <p class="plaque-text" lang={plaqueLanguage}>{plaqueText}</p>
+          <svg class="plaque-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M9 4h6v9h5l-8 8-8-8h5z" />
+          </svg>
         </div>
       </div>
-      <div class="slot-lip" aria-hidden="true"></div>
+      <div class="tray" data-print-tray role="img" aria-label={`Cajetín metálico de fotomatón. ${description}`}>
+        <Image class="metal" src={tray} format="webp" quality={88} loading="eager" fetchpriority="high" alt="" />
+        <div class="aperture" aria-hidden="true">
+          <div class="contact-shadow" data-paper-contact></div>
+          <div class="paper-feed" data-paper-feed>
+            <PhotoStripPrint id="hero-print" {photos} physical />
+          </div>
+        </div>
+        <div class="slot-lip" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -75,19 +93,72 @@ const { photos, description = 'Una tira de tres retratos de A&A con un corazón 
   }
 
   .scene {
-    position: relative;
-    width: min(100%, 704px, calc(100svh - 2 * var(--scene-gutter)));
+    display: grid;
+    place-items: center;
+    width: min(100%, 736px, calc(100svh - 2 * var(--scene-gutter)));
     aspect-ratio: 1;
     container-type: inline-size;
   }
 
+  .assembly {
+    display: grid;
+    justify-items: center;
+    width: min(max(30.75cqi, 9.5rem), 52cqi, calc((100svh - 2 * var(--scene-gutter)) * .308));
+  }
+
+  .plaque {
+    width: 75%;
+    aspect-ratio: 226 / 208;
+    margin-bottom: 8%;
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    color: #3d332f;
+    border-radius: 2px;
+    background:
+      radial-gradient(ellipse at 11% 1%, rgb(255 230 199 / 49%), transparent 75%),
+      linear-gradient(137deg, transparent 44%, rgb(90 32 41 / 26%)),
+      #a39790 url('/fotomaton/chapa.webp') center / 100% 100% no-repeat;
+    box-shadow:
+      inset .7px .7px .8px rgb(255 237 215 / 57%),
+      inset -.8px -1px 1.4px rgb(51 24 25 / 58%),
+      .16cqi .22cqi .35cqi rgb(31 9 14 / 58%),
+      .78cqi 1.05cqi 1.52cqi -.35cqi rgb(38 8 17 / 55%),
+      2.45cqi 2.95cqi 4.1cqi -1.05cqi rgb(47 8 22 / 45%);
+  }
+
+  .plaque-face {
+    display: grid;
+    justify-items: center;
+    gap: 9cqi;
+    width: 100%;
+    min-width: 0;
+    padding: 11cqi 6cqi 9cqi;
+    text-align: center;
+    /* Let the metal's grain and highlights show through the printed ink. */
+    mix-blend-mode: multiply;
+  }
+
+  .plaque-text {
+    min-width: 0;
+    margin: 0;
+    font: 600 clamp(.75rem, 10.5cqi, 1.125rem) / 1.28 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .plaque-arrow {
+    display: block;
+    width: 15cqi;
+    height: auto;
+  }
+
   .tray {
-    position: absolute;
-    top: 4.5%;
-    left: 50%;
-    height: 91%;
+    position: relative;
+    width: 100%;
     aspect-ratio: 306 / 730;
-    transform: translateX(-50%);
     border-radius: 2px;
     background: #29161b;
     /* A tight contact shadow opens into a softer cast shadow away from the light. */
@@ -176,6 +247,10 @@ const { photos, description = 'Una tira de tres retratos de A&A con un corazón 
     pointer-events: none;
     background: linear-gradient(180deg, rgb(15 10 16 / 91%), rgb(24 12 18 / 68%) 20%, rgb(33 15 20 / 23%) 64%, transparent);
     border-radius: 0 0 25% 7%;
+  }
+
+  @media (max-width: 550px) and (orientation: portrait) {
+    .scene { aspect-ratio: auto; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
