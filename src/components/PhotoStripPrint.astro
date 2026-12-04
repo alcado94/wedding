@@ -34,8 +34,8 @@ const windows = panels.map((panel, index) => {
 {physical && <svg class="cast-shadow" viewBox={physicalViewBox} aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <use href={`#${id}-silhouette`} />
 </svg>}
-<svg class:list={['artwork', { physical }]} width={physical ? 254 : 736} height={physical ? 884 : 1308}
-  viewBox={physical ? physicalViewBox : '0 0 736 1308'}
+<svg class:list={['artwork', { physical }]} width={physical ? 254 : 672} height={physical ? 884 : 1194}
+  viewBox={physical ? physicalViewBox : '32 57 672 1194'}
   role={physical ? undefined : 'img'} aria-hidden={physical ? 'true' : undefined}
   aria-labelledby={physical ? undefined : `${id}-title ${id}-description`} xmlns="http://www.w3.org/2000/svg">
   {!physical && <>

@@ -96,14 +96,13 @@ const {
     display: grid;
     place-items: center;
     width: min(100%, 736px, calc(100svh - 2 * var(--scene-gutter)));
-    aspect-ratio: 1;
     container-type: inline-size;
   }
 
   .assembly {
     display: grid;
     justify-items: center;
-    width: min(max(30.75cqi, 9.5rem), 52cqi, calc((100svh - 2 * var(--scene-gutter)) * .308));
+    width: min(max(34cqi, 10.5rem), 57cqi, calc((100svh - 2 * var(--scene-gutter)) * .34));
   }
 
   .plaque {
@@ -142,7 +141,7 @@ const {
   .plaque-text {
     min-width: 0;
     margin: 0;
-    font: 600 clamp(.75rem, 10.5cqi, 1.125rem) / 1.28 'Helvetica Neue', Arial, sans-serif;
+    font: 600 clamp(.75rem, 10.5cqi, 1.25rem) / 1.28 'Helvetica Neue', Arial, sans-serif;
     letter-spacing: .065em;
     text-transform: uppercase;
     text-wrap: balance;
@@ -247,10 +246,6 @@ const {
     pointer-events: none;
     background: linear-gradient(180deg, rgb(15 10 16 / 91%), rgb(24 12 18 / 68%) 20%, rgb(33 15 20 / 23%) 64%, transparent);
     border-radius: 0 0 25% 7%;
-  }
-
-  @media (max-width: 550px) and (orientation: portrait) {
-    .scene { aspect-ratio: auto; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
