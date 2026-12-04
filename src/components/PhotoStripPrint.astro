@@ -104,14 +104,11 @@ const windows = panels.map((panel, index) => {
     <path d="M375 937 C378 928 382 917 389 919 C396 920 398 927 394 938 C390 951 379 966 374 978 C371 984 367 982 364 976 C361 967 358 955 356 942 C354 930 355 921 362 919 C368 918 373 926 375 937Z" />
     <path class="heart-ink" d="M362 926 C358 933 363 948 363 954 M364 927 C370 933 369 944 372 950 M388 926 C384 929 381 937 380 941 M391 927 C391 935 385 944 381 950 M365 955l2 7m3-2 2 5m-4 3 2 5m4-18 2-3m3 5-2 4" />
   </g>
-  {physical && <>
-    <text class="imprint" x="372" y="1024" text-anchor="middle">A&amp;A</text>
-    <g clip-path={`url(#${id}-cut)`}>
-      <rect x="241" y="213" width="254" height="884" fill={`url(#${id}-sheen)`} />
-      <ellipse class="satin" cx="276" cy="415" rx="264" ry="352" fill={`url(#${id}-satin)`} />
-      <path class="curl" data-paper-curl d="M244 1030 Q364 1050 498 1029 V1097 H244Z" fill={`url(#${id}-curl)`} />
-    </g>
-  </>}
+  {physical && <g clip-path={`url(#${id}-cut)`}>
+    <rect x="241" y="213" width="254" height="884" fill={`url(#${id}-sheen)`} />
+    <ellipse class="satin" cx="276" cy="415" rx="264" ry="352" fill={`url(#${id}-satin)`} />
+    <path class="curl" data-paper-curl d="M244 1030 Q364 1050 498 1029 V1097 H244Z" fill={`url(#${id}-curl)`} />
+  </g>}
 </svg>
 
 <style>
@@ -146,7 +143,6 @@ const windows = panels.map((panel, index) => {
   .print-photo { filter: grayscale(1); }
   .print-frame { fill: none; stroke: #38241d; stroke-opacity: .3; stroke-width: 1.15; }
   .stock { stroke: #f7e5d3; stroke-opacity: .65; stroke-width: 2.4; }
-  .imprint { font: italic 22px Georgia, 'Times New Roman', serif; letter-spacing: 2.5px; }
   .curl { opacity: .24; }
   .heart-ink { fill: none; stroke: var(--photo-strip-paper); stroke-width: 1; stroke-linecap: round; opacity: .75; }
 </style>
