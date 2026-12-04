@@ -43,9 +43,9 @@ if (printer?.dataset.printState === 'boot') {
 
     const threshold = .62;
     let inView = false;
-    let metalReady = false;
+    let artworkReady = false;
     const start = () => {
-      if (!inView || !metalReady || printer.dataset.printState !== 'waiting') return;
+      if (!inView || !artworkReady || printer.dataset.printState !== 'waiting') return;
       observer.disconnect();
       printer.dataset.printState = 'printing';
       print.play();
@@ -58,8 +58,14 @@ if (printer?.dataset.printState === 'boot') {
 
     printer.dataset.printState = 'waiting';
     observer.observe(tray);
-    metal.decode().then(() => {
-      metalReady = true;
+    // Decode the photos before any part of the sheet leaves the slot.
+    const portraits = Array.from(paper.querySelectorAll('image'), (portrait) => {
+      const bitmap = new Image();
+      bitmap.src = portrait.href.baseVal;
+      return bitmap.decode();
+    });
+    Promise.all([metal.decode(), ...portraits]).then(() => {
+      artworkReady = true;
       start();
     }, () => {
       if (printer.dataset.printState !== 'waiting') return;

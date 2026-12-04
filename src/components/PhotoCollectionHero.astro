@@ -133,6 +133,17 @@ const { photos, description = 'Una tira de tres retratos de A&A con un corazón 
     perspective-origin: 47% 3%;
   }
 
+  /* The slot casts a fixed shadow across the sheet as it advances. */
+  .aperture::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 15%;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(15 8 13 / 64%), rgb(29 15 19 / 25%) 38%, transparent);
+  }
+
   .paper-feed {
     --photo-strip-paper: #f2e3d2;
     position: absolute;

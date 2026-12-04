@@ -8,7 +8,10 @@ import WeddingIllustrations from '../components/WeddingIllustrations.astro';
 import WatercolorArtwork from '../components/WatercolorArtwork.astro';
 import RsvpForm from '../components/RsvpForm.astro';
 
-const photoStrip: ComponentProps<typeof PhotoStripArtwork> = { photos: [null, null, null] };
+const photoStrip: ComponentProps<typeof PhotoCollectionHero> = {
+  photos: ['/fotomaton/01-confeti.webp', '/fotomaton/02-abrazo.webp', '/fotomaton/03-beso.webp'],
+  description: 'En la tira, una pareja sale de la mano bajo el confeti; otra se abraza con un ramo en el vagón; y otra se besa en el andén mientras pasa el tren. Al pie, un corazón y las iniciales A&A.',
+};
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -25,7 +28,7 @@ const photoStrip: ComponentProps<typeof PhotoStripArtwork> = { photos: [null, nu
       <div class="invitation">
         <InvitationArtwork />
       </div>
-      <PhotoStripArtwork {...photoStrip} />
+      <PhotoStripArtwork />
       <WeddingIllustrations />
       <WatercolorArtwork />
       <div class="rsvp-layout">
