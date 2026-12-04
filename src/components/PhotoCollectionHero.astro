@@ -1,23 +1,53 @@
 ---
+import { Image } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
 import tray from '../../Diseño sin título.png';
+import PhotoStripPrint from './PhotoStripPrint.astro';
+
+type Props = Pick<ComponentProps<typeof PhotoStripPrint>, 'photos' | 'description'>;
+const { photos, description = 'Una tira de tres retratos de A&A con un corazón al pie.' } = Astro.props;
 ---
 
-<section class="photo-collection" aria-label="Recogida de fotos">
-  <div class="tray">
-    <img src={tray.src} width={tray.width} height={tray.height} fetchpriority="high"
-      alt="Cajetón metálico de recogida de fotos, con marco oscuro y reflejos cobrizos." />
+<section class="photo-collection" data-photo-printer aria-label="Recogida de fotos">
+  <script is:inline>
+    // Hide the paper before first paint, but fail open if the animation bundle does not arrive.
+    (() => {
+      const printer = document.currentScript.parentElement;
+      if (!('IntersectionObserver' in window) || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      printer.dataset.printState = 'boot';
+      setTimeout(() => {
+        if (printer.dataset.printState === 'boot') printer.dataset.printState = 'settled';
+      }, 1800);
+    })();
+  </script>
+  <div class="scene" role="img" aria-label={`Cajetín metálico de fotomatón. ${description}`}>
+    <div class="tray" data-print-tray>
+      <Image class="metal" src={tray} format="webp" quality={88} loading="eager" fetchpriority="high" alt="" />
+      <div class="aperture" aria-hidden="true">
+        <div class="contact-shadow" data-paper-contact></div>
+        <div class="paper-feed" data-paper-feed>
+          <PhotoStripPrint id="hero-print" {photos} physical />
+        </div>
+      </div>
+      <div class="slot-lip" aria-hidden="true"></div>
+    </div>
   </div>
 </section>
 
+<script>
+  import '../scripts/photo-printer';
+</script>
+
 <style>
   .photo-collection {
+    --scene-gutter: max(1rem, env(safe-area-inset-top), env(safe-area-inset-bottom));
     position: relative;
     isolation: isolate;
     display: grid;
     place-items: center;
     min-height: 100svh;
-    padding-block: max(1.75rem, env(safe-area-inset-top)) max(1.75rem, env(safe-area-inset-bottom));
-    padding-inline: max(1.75rem, env(safe-area-inset-left)) max(1.75rem, env(safe-area-inset-right));
+    padding-block: var(--scene-gutter);
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   }
 
   .photo-collection::before,
@@ -44,9 +74,19 @@ import tray from '../../Diseño sin título.png';
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
   }
 
-  .tray {
+  .scene {
     position: relative;
-    width: min(100%, clamp(8.5rem, 31svh, 16rem));
+    width: min(100%, 704px, calc(100svh - 2 * var(--scene-gutter)));
+    aspect-ratio: 1;
+  }
+
+  .tray {
+    position: absolute;
+    top: 4.5%;
+    left: 50%;
+    height: 91%;
+    aspect-ratio: 306 / 730;
+    transform: translateX(-50%);
     border-radius: 2px;
     background: #29161b;
     box-shadow:
@@ -56,7 +96,7 @@ import tray from '../../Diseño sin título.png';
       30px 35px 70px -12px rgb(32 4 13 / 60%);
   }
 
-  .tray img {
+  .metal {
     display: block;
     width: 100%;
     height: auto;
@@ -73,5 +113,50 @@ import tray from '../../Diseño sin título.png';
     pointer-events: none;
     background: linear-gradient(132deg, rgb(243 142 101 / 17%), transparent 48%, rgb(91 14 29 / 18%));
     box-shadow: inset 1px 1px 1px rgb(255 196 152 / 35%), inset -1px -1px 2px rgb(27 3 12 / 65%);
+  }
+
+  /* Match the photographed opening, including its bevel on the bottom right. */
+  .aperture {
+    position: absolute;
+    inset: 10.75% 16.65% 6.7% 15.7%;
+    clip-path: polygon(0 0, 94.5% 0, 95.2% 91.6%, 100% 100%, 0 100%);
+    perspective: 560px;
+    perspective-origin: 47% 3%;
+  }
+
+  .paper-feed {
+    --photo-strip-paper: #f2e3d2;
+    position: absolute;
+    top: 8.6%;
+    left: 10.6%;
+    width: 73.5%;
+    color: #861b20;
+    transform: rotate(-1.6deg);
+    transform-origin: 50% 1%;
+    filter: drop-shadow(1px 2px 2px rgb(24 9 8 / 52%)) drop-shadow(3px 4px 5px rgb(24 9 8 / 25%));
+  }
+
+  .contact-shadow {
+    position: absolute;
+    top: 94%;
+    left: 9%;
+    width: 80%;
+    height: 6%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgb(29 12 10 / 88%), transparent 72%);
+    opacity: .48;
+  }
+
+  .slot-lip {
+    position: absolute;
+    inset: 10.5% 19.8% auto 16.1%;
+    height: 5.2%;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(13 12 19 / 95%), rgb(20 16 21 / 59%) 24%, transparent);
+    border-radius: 0 0 25% 7%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-print-state='boot'] :is(.paper-feed, .contact-shadow) { visibility: hidden; }
   }
 </style>

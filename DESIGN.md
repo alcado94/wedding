@@ -7,7 +7,7 @@ Guía de referencia para reproducir y revisar **la web actual** de [loquepasaesq
 La web traslada al navegador la estética de la papelería de boda: monograma caligráfico, retratos a tinta, motivos dibujados a mano y acuarela. La composición alterna el fondo granate de la portada y del RSVP con tres piezas sobre papel, a ancho de pantalla. La jerarquía se construye con el contraste entre fondos, el espacio en blanco y el cambio de escala; las piezas visuales no llevan titulares visibles ni controles.
 
 - **Identidad:** el monograma A&A es un dibujo vectorial, no una tipografía ni texto editable. En la portada aparece solo sobre granate; el marco doble se reserva para el formulario.
-- **Composición:** una columna centrada, con ilustraciones a sangre en sus secciones y contenido funcional con márgenes laterales. El orden es portada → fotomatón → lámina → acuarela → RSVP.
+- **Composición:** una columna centrada, con ilustraciones a sangre en sus secciones y contenido funcional con márgenes laterales. El orden es cajetín → monograma → tira de fotomatón → lámina → acuarela → RSVP.
 - **Jerarquía de acciones:** se llega al RSVP desplazándose por la página. En el formulario, el botón de relleno marfil señala la acción principal; las acciones de añadir y eliminar tienen menos peso visual.
 - **Tono:** español, cercano y directo. Las instrucciones aparecen donde hacen falta (obligatoriedad, ejemplo de menú, límite de acompañantes, confirmación y reintento).
 
@@ -52,6 +52,7 @@ Al trasladar los marfiles translúcidos a Figma u otra herramienta, conserva el 
 | Zona | Medidas y comportamiento |
 | --- | --- |
 | Márgenes de página | Espacio arriba y abajo de al menos `24 px`, respetando los *safe-area insets*. Portada y RSVP tienen márgenes laterales de `24 px`, o `12 px` hasta `480 px`, también sujetos a la zona segura. |
+| Cajetín | Escena cuadrada de hasta `704 px`, limitada por el ancho y la altura del viewport. La bandeja ocupa el `91%` de la altura del encuadre. |
 | Portada | Contenedor flex centrado en ambos ejes, altura mínima `calc(100svh - 48px)` y `24 px` de relleno inferior. Monograma con ancho `min(100%, 640px)`, altura natural y máximo `calc(100svh - 120px)`. |
 | Fotomatón y lámina | La superficie de papel ocupa todo el ancho. Cada SVG se centra con ancho `min(100%, 736px)` y altura proporcional. Los márgenes del dibujo forman parte del arte: no recortar ni redistribuir como tarjetas. |
 | Acuarela | Ancho del escenario `min(calc(100% - clamp(1rem, 6vw, 6rem)), 1586px)`. Relleno superior `clamp(2.5rem, 6vw, 5.75rem)`, inferior `clamp(2rem, 5vw, 4rem)` y margen vertical `clamp(1.75rem, 5vw, 4.5rem)`. Imagen completa, sin recorte. |
@@ -87,6 +88,7 @@ Los tamaños de SVG indicados abajo son **unidades del `viewBox`**, no dimension
 
 | Pieza | Construcción | Comportamiento |
 | --- | --- | --- |
+| Cajetín | Imagen original del metal optimizada a WebP. La versión impresa usa el SVG de la tira recortado al contorno del papel, colocado detrás del labio y recortado a la forma de la apertura. | GSAP ejecuta una secuencia de unos `3 s` al verse al menos el `62%` de la bandeja: el borde asoma, los rodillos avanzan por impulsos, la punta se flexiona y la tira cae con un rebote breve. Con movimiento reducido o sin JS, la tira ya está en la bandeja. |
 | Monograma | SVG `1080 × 1498`; caligrafía en curvas Bézier con tres trazos de grosor `10` (iniciales), `7` (travesaño) y `3` (remate), y sombra `0 12px 32px rgb(28 0 7 / 18%)`. | GSAP simula escritura con `stroke-dasharray` y `stroke-dashoffset`: retraso inicial de `0.3 s`, iniciales `3 s`, travesaño `.9 s` tras una pausa de `.12 s`, y remate `.35 s` más `.2 s` de relleno tras una pausa de `.1 s`. |
 | Fotomatón | SVG `736 × 1308` con márgenes del original, trazo exterior `3.65`, tres ventanas de borde irregular y corazón. Las ventanas son de `184 × 194`, `183 × 193` y `185 × 191` unidades de arriba abajo. Los retratos usan siluetas de tinta y trazos claros de textura. | GSAP dibuja el contorno en `1.05 s`; las ventanas se revelan de arriba abajo en `.55 s` cada una, escalonadas `.35 s`. El corazón aparece entre `1.55` y `1.95 s` desde el inicio. La entrada se activa una vez al cruzar el umbral del observador; si la pieza ya está cerca de la vista inicial (`top < 90%` del alto) se conserva completa. |
 | Lámina | SVG `736 × 981`: 14 motivos en una sola composición, con remates redondos, tinta heredada y pequeños rellenos sólidos. Grano monocromo por `feTurbulence`, en patrón de `128 × 128` al `14%` de opacidad, sobre el papel con destellos y brillos radiales. | Un `IntersectionObserver` activa cada motivo de forma independiente y una sola vez. GSAP dibuja los trazos con `power1.inOut`, tiempos por longitud con tope de `.72 s` por trazo y escalonado de hasta `.085 s`; los rellenos aparecen al final. Los motivos ya en pantalla al entrar se mantienen completos. |
@@ -104,6 +106,7 @@ Los tamaños de SVG indicados abajo son **unidades del `viewBox`**, no dimension
 | Colores base, fuente funcional y foco | [Estilos globales](src/styles/global.css) |
 | Marcos, controles y estados del RSVP | [Formulario](src/components/RsvpForm.astro), [campos compartidos](src/components/GuestFields.astro), [CSS de campos](src/styles/rsvp-fields.css) y [controlador](src/scripts/rsvp.ts) |
 | Monograma y tira de fotomatón | [Portada](src/components/InvitationArtwork.astro), [tira](src/components/PhotoStripArtwork.astro) y [retratos](src/components/PhotoStripPortrait.astro) |
+| Cajetín de fotomatón | [Escena](src/components/PhotoCollectionHero.astro), [SVG compartido](src/components/PhotoStripPrint.astro) y [secuencia GSAP](src/scripts/photo-printer.ts) |
 | Composición y animación de la lámina | [Lámina](src/components/WeddingIllustrations.astro) y [animación por motivo](src/scripts/wedding-illustrations.ts) |
 | Render de la acuarela | [Escenario](src/components/WatercolorArtwork.astro) y [motor de revelado](src/scripts/watercolor.ts) |
 

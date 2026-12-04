@@ -1,0 +1,61 @@
+import { expect, test, type Locator } from '@playwright/test';
+
+const paperBounds = (paper: Locator) => paper.evaluate((element) => {
+  const sheet = element.getBoundingClientRect();
+  const opening = element.parentElement!.getBoundingClientRect();
+  return {
+    visibleFraction: Math.max(0, sheet.bottom - Math.max(sheet.top, opening.top)) / sheet.height,
+    inside: sheet.top >= opening.top && sheet.bottom <= opening.bottom
+      && sheet.left >= opening.left && sheet.right <= opening.right,
+  };
+});
+
+test('the square photobooth shot feeds the sheet through the slot and lands it in the tray', async ({ page }) => {
+  let releaseImage!: () => void;
+  const pendingImage = new Promise<void>((resolve) => { releaseImage = resolve; });
+  await page.route('**/_astro/*.webp', async (route) => {
+    await pendingImage;
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  const printer = page.getByRole('region', { name: 'Recogida de fotos' });
+  const shot = printer.getByRole('img', { name: /Cajetín metálico/ });
+  const paper = shot.locator('[data-paper-feed]');
+  await expect(printer).toHaveAttribute('data-print-state', 'waiting');
+  const { width, height } = (await shot.boundingBox())!;
+  expect(width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(width).toBeCloseTo(height, 1);
+  expect((await paperBounds(paper)).visibleFraction).toBe(0);
+
+  releaseImage();
+  await expect.poll(async () => {
+    const { visibleFraction } = await paperBounds(paper);
+    return visibleFraction > .25 && visibleFraction < .8;
+  }).toBe(true);
+  await expect(printer).toHaveAttribute('data-print-state', 'settled');
+  expect(await paperBounds(paper)).toEqual({ visibleFraction: 1, inside: true });
+  await expect(paper.locator('[data-photo-panel]')).toHaveCount(3);
+  await expect(paper.locator('[data-draw-heart]')).toBeVisible();
+});
+
+test('switching to reduced motion during the print reveals the final composition immediately', async ({ page }) => {
+  await page.goto('/');
+  const printer = page.getByRole('region', { name: 'Recogida de fotos' });
+  const paper = printer.locator('[data-paper-feed]');
+  await expect(printer).toHaveAttribute('data-print-state', 'printing');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(printer).toHaveAttribute('data-print-state', 'settled');
+  expect(await paperBounds(paper)).toEqual({ visibleFraction: 1, inside: true });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the complete print is already in the tray', async ({ page }) => {
+    await page.goto('/');
+    const paper = page.getByRole('region', { name: 'Recogida de fotos' }).locator('[data-paper-feed]');
+    await expect(paper).toBeVisible();
+    expect(await paperBounds(paper)).toEqual({ visibleFraction: 1, inside: true });
+  });
+});

@@ -22,17 +22,22 @@ La web estática se genera en `dist/`.
 
 ## Tira de fotomatón
 
-`src/components/PhotoStripArtwork.astro` define el marco, las tres ventanas y el corazón
-en SVG. Los retratos vectoriales están en `PhotoStripPortrait.astro`. Para sustituirlos
-por fotos, coloca los archivos en `public/` y pasa sus rutas desde `src/pages/index.astro`:
+`src/components/PhotoStripPrint.astro` define el marco, las tres ventanas y el corazón
+en SVG. El mismo arte se usa en la portada, donde GSAP hace salir el papel de la ranura del
+cajetín, y en la sección de la tira. Los retratos vectoriales están en `PhotoStripPortrait.astro`.
+Para sustituirlos por fotos, coloca los archivos en `public/` y edita `photoStrip` en `src/pages/index.astro`:
 
-```astro
-<PhotoStripArtwork photos={['/novios-1.webp', null, '/novios-3.webp']} description="Tira con tres retratos de A&A y un corazón al pie." />
+```ts
+const photoStrip: ComponentProps<typeof PhotoStripArtwork> = {
+  photos: ['/novios-1.webp', null, '/novios-3.webp'],
+  description: 'Tira con tres retratos de A&A y un corazón al pie.',
+};
 ```
 
 Cada posición acepta una ruta o `null` para conservar el dibujo. Las fotos se ajustan
-al centro y se recortan dentro de su ventana sin deformarse. La animación de entrada
-usa GSAP y la tira se muestra completa con movimiento reducido o sin JavaScript.
+al centro y se recortan dentro de su ventana sin deformarse. El cajetín tiene un encuadre
+1:1 y la animación se reproduce una vez al entrar en pantalla. Con movimiento reducido o
+sin JavaScript, la tira ya aparece recogida en la bandeja.
 
 ## RSVP con Google Sheets
 

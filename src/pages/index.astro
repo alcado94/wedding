@@ -1,4 +1,5 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import '../styles/global.css';
 import PhotoCollectionHero from '../components/PhotoCollectionHero.astro';
 import InvitationArtwork from '../components/InvitationArtwork.astro';
@@ -6,6 +7,8 @@ import PhotoStripArtwork from '../components/PhotoStripArtwork.astro';
 import WeddingIllustrations from '../components/WeddingIllustrations.astro';
 import WatercolorArtwork from '../components/WatercolorArtwork.astro';
 import RsvpForm from '../components/RsvpForm.astro';
+
+const photoStrip: ComponentProps<typeof PhotoStripArtwork> = { photos: [null, null, null] };
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -18,11 +21,11 @@ import RsvpForm from '../components/RsvpForm.astro';
   </head>
   <body>
     <main>
-      <PhotoCollectionHero />
+      <PhotoCollectionHero {...photoStrip} />
       <div class="invitation">
         <InvitationArtwork />
       </div>
-      <PhotoStripArtwork />
+      <PhotoStripArtwork {...photoStrip} />
       <WeddingIllustrations />
       <WatercolorArtwork />
       <div class="rsvp-layout">

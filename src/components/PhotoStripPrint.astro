@@ -1,0 +1,93 @@
+---
+import PhotoStripPortrait from './PhotoStripPortrait.astro';
+
+interface Props {
+  id: string;
+  photos?: [string | null, string | null, string | null];
+  description?: string;
+  physical?: boolean;
+}
+
+const { id, photos = [null, null, null], description, physical = false } = Astro.props;
+const edge = (tip: string) => `M243.5 216.5 C279 216.8 315 216.4 351 217.8 C397 219.7 444 217.4 490.2 219.2 L490.5 441 C490 517 490.4 589 490.5 654 C490.4 740 490.8 814 492 884 ${tip} C250.4 996 249.5 902 248.5 812 C247.7 735 246.8 662 246 583 C245.2 503 244.9 421 244.5 346 C244 300 244.5 259 243.5 216.5Z`;
+// Both tips use the same commands so GSAP only interpolates their coordinates.
+const paperEdge = edge('C492.8 956 492.7 1032 492.3 1092.8 Q492 1094.4 489 1094 C455 1093.1 421 1092.2 386 1092.1 C344 1092 300 1090.9 255.5 1089.1 Q252.2 1088.9 252.3 1085.5');
+const curledEdge = edge('C492.8 956 493.7 1032 492.3 1083.8 Q492 1087.4 489 1087 C455 1093.1 421 1096.2 386 1095.1 C344 1094 300 1090.9 255.5 1081.1 Q252.2 1079.9 252.3 1077.5');
+
+// Positions follow the 736 × 1308 reference, including its original paper margins.
+const panels = [
+  { panel: 1, x: 277, y: 249, width: 184, height: 194, frame: 'M279 255 C280 248 290 252 300 252 C320 253 343 253 363 252 C385 251 395 254 415 253 C431 252 449 250 456 253 C460 255 459 267 459 277 C460 300 461 322 459 343 C458 363 460 391 459 407 C460 418 461 429 457 439 C451 442 437 440 424 442 C399 441 382 442 363 440 C339 441 326 441 304 439 C288 438 280 440 278 432 C277 419 279 402 278 385 C277 357 278 335 278 311 C277 292 279 270 279 255Z' },
+  { panel: 2, x: 278, y: 464, width: 183, height: 193, frame: 'M280 468 C292 467 307 465 321 466 C336 468 347 469 363 468 C379 468 393 465 409 468 C428 470 447 468 455 468 C462 468 459 477 459 488 C458 503 460 518 459 535 C457 554 458 569 459 584 C460 604 458 621 459 637 L458 654 C442 656 427 654 409 655 C389 655 374 653 361 653 C344 655 330 655 316 654 C301 652 289 654 280 651 C282 631 279 611 279 593 C280 572 280 556 279 541 C277 520 280 508 279 492 C279 481 279 473 280 468Z' },
+  { panel: 3, x: 280, y: 677, width: 185, height: 191, frame: 'M282 681 C286 678 294 679 304 679 C322 678 333 678 349 679 C364 680 381 679 397 679 C416 681 434 677 451 678 C459 678 461 679 461 688 C463 704 461 718 462 732 C463 752 462 771 463 790 C464 811 463 831 464 843 L465 867 C450 867 433 868 415 867 C397 865 378 867 362 866 C344 865 328 865 309 866 C299 866 290 866 284 864 C284 851 282 836 283 819 C284 802 281 782 282 765 C281 746 281 731 282 716 C283 703 278 689 282 681Z' },
+] as const;
+---
+
+<svg class:list={['artwork', { physical }]} width={physical ? 254 : 736} height={physical ? 884 : 1308}
+  viewBox={physical ? '241 213 254 884' : '0 0 736 1308'}
+  role={physical ? undefined : 'img'} aria-hidden={physical ? 'true' : undefined}
+  aria-labelledby={physical ? undefined : `${id}-title ${id}-description`} xmlns="http://www.w3.org/2000/svg">
+  {!physical && <>
+    <title id={`${id}-title`}>A&amp;A · Tira de fotomatón</title>
+    <desc id={`${id}-description`}>{description}</desc>
+  </>}
+  <defs>
+    {physical && <>
+      <linearGradient id={`${id}-stock`} x2=".8" y2="1">
+        <stop stop-color="#e0ccbb" />
+        <stop offset=".40" stop-color="#fcf0dd" />
+        <stop offset=".78" stop-color="#f3e3d1" />
+        <stop offset="1" stop-color="#d9c2ad" />
+      </linearGradient>
+      <linearGradient id={`${id}-curl`} x2="0" y2="1">
+        <stop stop-color="#57392c" stop-opacity="0" />
+        <stop offset=".58" stop-color="#694334" stop-opacity=".24" />
+        <stop offset=".9" stop-color="#fff5e0" stop-opacity=".84" />
+        <stop offset="1" stop-color="#ffeed6" stop-opacity=".5" />
+      </linearGradient>
+      <clipPath id={`${id}-cut`}><path data-paper-edge d={paperEdge} /></clipPath>
+    </>}
+    {panels.map(({ panel, frame, x, y, width, height }) => (
+      <>
+        <path id={`${id}-frame-${panel}`} d={frame} />
+        <clipPath id={`${id}-window-${panel}`}>
+          <use href={`#${id}-frame-${panel}`} />
+        </clipPath>
+        {!physical && <clipPath id={`${id}-reveal-${panel}`}>
+          <rect data-draw-reveal={panel} x={x} y={y} width={width} height={height} />
+        </clipPath>}
+      </>
+    ))}
+  </defs>
+  <path class={physical ? 'stock' : 'frame'} data-draw-outline={!physical ? '' : undefined} d={paperEdge}
+    data-paper-edge={physical ? '' : undefined} data-curled-edge={physical ? curledEdge : undefined}
+    fill={physical ? `url(#${id}-stock)` : undefined} />
+  {panels.map(({ panel, x, y, width, height }, index) => (
+    <g data-photo-panel={panel}>
+      <g clip-path={`url(#${id}-window-${panel})`}>
+        <g clip-path={physical ? undefined : `url(#${id}-reveal-${panel})`}>
+          {photos[index] ? (
+            <image href={photos[index]} x={x} y={y} width={width} height={height} preserveAspectRatio="xMidYMid slice" />
+          ) : (
+            <PhotoStripPortrait panel={panel} />
+          )}
+        </g>
+      </g>
+      <use class="frame" data-draw-frame={!physical ? '' : undefined} href={`#${id}-frame-${panel}`} />
+    </g>
+  ))}
+  <g data-draw-heart>
+    <path d="M375 937 C378 928 382 917 389 919 C396 920 398 927 394 938 C390 951 379 966 374 978 C371 984 367 982 364 976 C361 967 358 955 356 942 C354 930 355 921 362 919 C368 918 373 926 375 937Z" />
+    <path class="heart-ink" d="M362 926 C358 933 363 948 363 954 M364 927 C370 933 369 944 372 950 M388 926 C384 929 381 937 380 941 M391 927 C391 935 385 944 381 950 M365 955l2 7m3-2 2 5m-4 3 2 5m4-18 2-3m3 5-2 4" />
+  </g>
+  {physical && <path class="curl" data-paper-curl d="M244 1030 Q364 1050 498 1029 V1097 H244Z"
+    fill={`url(#${id}-curl)`} clip-path={`url(#${id}-cut)`} />}
+</svg>
+
+<style>
+  .artwork { display: block; width: min(100%, 736px); height: auto; margin-inline: auto; fill: currentColor; }
+  .artwork.physical { width: 100%; }
+  .frame { fill: none; stroke: currentColor; stroke-width: 3.65; stroke-linecap: round; stroke-linejoin: round; }
+  .stock { stroke: #f7e5d3; stroke-opacity: .65; stroke-width: 2.4; }
+  .curl { opacity: .24; }
+  .heart-ink { fill: none; stroke: var(--photo-strip-paper); stroke-width: 1; stroke-linecap: round; opacity: .75; }
+</style>
