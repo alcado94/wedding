@@ -17,29 +17,36 @@ if (printer?.dataset.printState === 'boot') {
     const finish = () => { printer.dataset.printState = 'settled'; };
 
     // The full sheet travels through a fixed opening; the artwork always stays in register.
-    gsap.set(paper, { yPercent: -112, rotation: 0, rotationX: 0 });
+    gsap.set(paper, { '--paper-travel': -112, '--paper-roll': 0 });
     gsap.set(curl, { opacity: .46 });
     gsap.set(contact, { opacity: 0, scaleX: .86 });
     const print = gsap.timeline({ paused: true, onComplete: finish });
     print
-      .to(paper, { yPercent: -103, duration: .22, ease: 'power2.out' }, .3)
+      .to(paper, { '--paper-travel': -103, duration: .22, ease: 'power2.out' }, .3)
       .addLabel('feed', .62)
-      .to(paper, { yPercent: -74, rotation: .28, rotationX: 2, duration: .46, ease: 'power1.inOut' }, 'feed')
+      .to(paper, { '--paper-travel': -74, '--paper-roll': .28, duration: .46, ease: 'power1.inOut' }, 'feed')
       .to(curl, { opacity: .69, duration: .38 }, 'feed')
       .to(edges, { attr: { d: stock.dataset.curledEdge }, duration: .76, ease: 'sine.inOut' }, 'feed')
-      .to(paper, { yPercent: -44, rotation: -.24, rotationX: 3.8, duration: .48, ease: 'power1.inOut' }, 'feed+=.57')
-      .to(paper, { yPercent: -9.5, rotation: .12, rotationX: 2.8, duration: .51, ease: 'power1.inOut' }, 'feed+=1.17')
+      .to(paper, { '--paper-travel': -44, '--paper-roll': -.24, duration: .48, ease: 'power1.inOut' }, 'feed+=.57')
+      .to(paper, { '--paper-travel': -9.5, '--paper-roll': .12, duration: .51, ease: 'power1.inOut' }, 'feed+=1.17')
+      .to(paper, { '--paper-pitch': 3.2, duration: 1.08, ease: 'sine.inOut' }, 'feed+=.42')
+      .to(paper, { '--paper-pitch': 2.25, duration: .29, ease: 'sine.inOut' }, 'feed+=1.50')
       .to(contact, { opacity: .12, duration: .38 }, 'feed+=1.30')
       .addLabel('release', 2.41)
-      .to(paper, { yPercent: .6, rotation: -1.95, rotationX: -2.2, duration: .22, ease: 'power2.in' }, 'release')
+      .to(paper, { '--paper-travel': .6, '--paper-roll': -1.95, duration: .22, ease: 'power2.in' }, 'release')
       .to(curl, { opacity: .92, duration: .2, ease: 'power2.in' }, 'release')
       .to(edges, { attr: { d: restingEdge }, duration: .35, ease: 'power2.out' }, 'release+=.17')
-      .to(contact, { opacity: .72, scaleX: 1.03, duration: .22, ease: 'power2.in' }, 'release')
-      .to(paper, { yPercent: -.85, rotation: -1.23, rotationX: 1.2, duration: .14, ease: 'power2.out' }, 'release+=.22')
+      .to(paper, { '--paper-travel': -.85, '--paper-roll': -1.23, duration: .14, ease: 'power2.out' }, 'release+=.22')
       .to(curl, { opacity: .41, duration: .18 }, 'release+=.22')
-      .to(paper, { yPercent: 0, rotation: -1.6, rotationX: 0, duration: .29, ease: 'power2.out' }, 'release+=.36')
+      .to(paper, { '--paper-travel': 0, '--paper-roll': -1.6, duration: .29, ease: 'power2.out' }, 'release+=.36')
       .to(curl, { opacity: .24, duration: .28 }, 'release+=.40')
-      .to(contact, { opacity: .48, scaleX: 1, duration: .43, ease: 'power2.out' }, 'release+=.22');
+      // Positive pitch lifts the tip towards the viewer. Shadow and satin follow the same pitch.
+      .to(paper, { '--paper-pitch': 5.5, duration: .24, ease: 'sine.inOut' }, 'release')
+      .to(paper, { '--paper-pitch': -2.5, duration: .30, ease: 'sine.inOut' }, 'release+=.24')
+      .to(paper, { '--paper-pitch': 1.15, duration: .26, ease: 'sine.inOut' }, 'release+=.54')
+      .to(paper, { '--paper-pitch': 0, duration: .25, ease: 'sine.inOut' }, 'release+=.80')
+      .to(contact, { opacity: .65, scaleX: 1.03, duration: .30, ease: 'sine.inOut' }, 'release+=.24')
+      .to(contact, { opacity: .48, scaleX: 1, duration: .51, ease: 'sine.out' }, 'release+=.54');
 
     const threshold = .62;
     let inView = false;

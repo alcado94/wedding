@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { id, photos = [null, null, null], description, physical = false } = Astro.props;
+const physicalViewBox = '241 213 254 884';
 const edge = (tip: string) => `M243.5 216.5 C279 216.8 315 216.4 351 217.8 C397 219.7 444 217.4 490.2 219.2 L490.5 441 C490 517 490.4 589 490.5 654 C490.4 740 490.8 814 492 884 ${tip} C250.4 996 249.5 902 248.5 812 C247.7 735 246.8 662 246 583 C245.2 503 244.9 421 244.5 346 C244 300 244.5 259 243.5 216.5Z`;
 // Both tips use the same commands so GSAP only interpolates their coordinates.
 const paperEdge = edge('C492.8 956 492.7 1032 492.3 1092.8 Q492 1094.4 489 1094 C455 1093.1 421 1092.2 386 1092.1 C344 1092 300 1090.9 255.5 1089.1 Q252.2 1088.9 252.3 1085.5');
@@ -30,8 +31,11 @@ const windows = panels.map((panel, index) => {
 });
 ---
 
+{physical && <svg class="cast-shadow" viewBox={physicalViewBox} aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <use href={`#${id}-silhouette`} />
+</svg>}
 <svg class:list={['artwork', { physical }]} width={physical ? 254 : 736} height={physical ? 884 : 1308}
-  viewBox={physical ? '241 213 254 884' : '0 0 736 1308'}
+  viewBox={physical ? physicalViewBox : '0 0 736 1308'}
   role={physical ? undefined : 'img'} aria-hidden={physical ? 'true' : undefined}
   aria-labelledby={physical ? undefined : `${id}-title ${id}-description`} xmlns="http://www.w3.org/2000/svg">
   {!physical && <>
@@ -52,13 +56,18 @@ const windows = panels.map((panel, index) => {
         <stop offset=".64" stop-color="#fff" stop-opacity="0" />
         <stop offset="1" stop-color="#393939" stop-opacity=".14" />
       </linearGradient>
+      <radialGradient id={`${id}-satin`}>
+        <stop stop-color="#ffebcf" stop-opacity=".27" />
+        <stop offset=".48" stop-color="#ffe9cc" stop-opacity=".12" />
+        <stop offset="1" stop-color="#ffe3c3" stop-opacity="0" />
+      </radialGradient>
       <linearGradient id={`${id}-curl`} x1="0%" y1="0%" x2="0%" y2="100%">
         <stop stop-color="#57392c" stop-opacity="0" />
         <stop offset=".58" stop-color="#694334" stop-opacity=".24" />
         <stop offset=".9" stop-color="#fff5e0" stop-opacity=".84" />
         <stop offset="1" stop-color="#ffeed6" stop-opacity=".5" />
       </linearGradient>
-      <clipPath id={`${id}-cut`}><path data-paper-edge d={paperEdge} /></clipPath>
+      <clipPath id={`${id}-cut`}><path id={`${id}-silhouette`} data-paper-edge d={paperEdge} /></clipPath>
     </>}
     {windows.map(({ panel, frame, x, y, width, height, printed }) => (
       <>
@@ -99,6 +108,7 @@ const windows = panels.map((panel, index) => {
     <text class="imprint" x="372" y="1024" text-anchor="middle">A&amp;A</text>
     <g clip-path={`url(#${id}-cut)`}>
       <rect x="241" y="213" width="254" height="884" fill={`url(#${id}-sheen)`} />
+      <ellipse class="satin" cx="276" cy="415" rx="264" ry="352" fill={`url(#${id}-satin)`} />
       <path class="curl" data-paper-curl d="M244 1030 Q364 1050 498 1029 V1097 H244Z" fill={`url(#${id}-curl)`} />
     </g>
   </>}
@@ -106,7 +116,32 @@ const windows = panels.map((panel, index) => {
 
 <style>
   .artwork { display: block; width: min(100%, 736px); height: auto; margin-inline: auto; fill: currentColor; }
-  .artwork.physical { width: 100%; }
+  .artwork.physical {
+    position: relative;
+    width: 100%;
+    transform-origin: 50% var(--paper-hinge, 1%);
+    transform: perspective(220cqi) rotateX(calc(var(--paper-pitch, 0) * 1deg));
+  }
+  /* The shadow stays on the metal plane and opens away from the top-left light. */
+  .cast-shadow {
+    --shadow-pitch: var(--paper-pitch, 0);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: #241015;
+    transform-origin: 50% var(--paper-hinge, 1%);
+    transform: translate(.24cqi, .30cqi)
+      skewX(calc(-.48deg - max(-1, var(--shadow-pitch)) * .41deg))
+      scaleY(calc(1.002 + var(--shadow-pitch) * .006));
+    filter: blur(calc(.48cqi + var(--shadow-pitch) * .1cqi));
+    opacity: calc(.64 - var(--shadow-pitch) * .04);
+  }
+  .satin {
+    transform: translate(calc(var(--paper-pitch, 0) * .78%), calc(var(--paper-pitch, 0) * 1.7%));
+    opacity: calc(.52 + var(--paper-pitch, 0) * .084);
+  }
   .frame { fill: none; stroke: currentColor; stroke-width: 3.65; stroke-linecap: round; stroke-linejoin: round; }
   .print-photo { filter: grayscale(1); }
   .print-frame { fill: none; stroke: #38241d; stroke-opacity: .3; stroke-width: 1.15; }

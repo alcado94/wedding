@@ -129,8 +129,6 @@ const { photos, description = 'Una tira de tres retratos de A&A con un corazón 
       linear-gradient(180deg, rgb(18 9 15 / 52%), transparent 32%),
       linear-gradient(90deg, transparent 70%, rgb(31 10 18 / 28%) 100%),
       radial-gradient(ellipse at 20% 100%, rgb(218 141 111 / 18%), transparent 58%);
-    perspective: 560px;
-    perspective-origin: 47% 3%;
   }
 
   /* The slot casts a fixed shadow across the sheet as it advances. */
@@ -146,16 +144,18 @@ const { photos, description = 'Una tira de tres retratos de A&A con un corazón 
 
   .paper-feed {
     --photo-strip-paper: #f2e3d2;
+    --paper-travel: 0;
+    --paper-roll: -1.6;
+    --paper-pitch: 0;
+    /* Hold the pivot at the slot until the top of the sheet clears it. */
+    --paper-hinge: clamp(1%, calc(-4% - var(--paper-travel) * 1%), 100%);
     position: absolute;
     top: 8.6%;
     left: 10.6%;
     width: 73.5%;
     color: #861b20;
-    transform: rotate(-1.6deg);
+    transform: translateY(calc(var(--paper-travel) * 1%)) rotate(calc(var(--paper-roll) * 1deg));
     transform-origin: 50% 1%;
-    filter:
-      drop-shadow(.11cqi .19cqi .2cqi rgb(25 10 11 / 52%))
-      drop-shadow(.55cqi .72cqi .66cqi rgb(32 12 14 / 38%));
   }
 
   .contact-shadow {
