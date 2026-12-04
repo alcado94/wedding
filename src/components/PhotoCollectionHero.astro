@@ -1,0 +1,77 @@
+---
+import tray from '../../Diseño sin título.png';
+---
+
+<section class="photo-collection" aria-label="Recogida de fotos">
+  <div class="tray">
+    <img src={tray.src} width={tray.width} height={tray.height} fetchpriority="high"
+      alt="Cajetón metálico de recogida de fotos, con marco oscuro y reflejos cobrizos." />
+  </div>
+</section>
+
+<style>
+  .photo-collection {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding-block: max(1.75rem, env(safe-area-inset-top)) max(1.75rem, env(safe-area-inset-bottom));
+    padding-inline: max(1.75rem, env(safe-area-inset-left)) max(1.75rem, env(safe-area-inset-right));
+  }
+
+  .photo-collection::before,
+  .photo-collection::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask-image: linear-gradient(#000 76%, transparent);
+  }
+
+  .photo-collection::before {
+    z-index: -2;
+    background:
+      radial-gradient(ellipse at 38% 29%, #aa4c44 0%, #823039 32%, transparent 72%),
+      radial-gradient(ellipse at 50% 49%, #6f2330 12%, #330a16 92%);
+  }
+
+  /* Fine wall texture, fading away where this scene meets the invitation. */
+  .photo-collection::after {
+    z-index: -1;
+    opacity: .25;
+    mix-blend-mode: soft-light;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  }
+
+  .tray {
+    position: relative;
+    width: min(100%, clamp(8.5rem, 31svh, 16rem));
+    border-radius: 2px;
+    background: #29161b;
+    box-shadow:
+      0 0 0 1px rgb(42 9 18 / 75%),
+      3px 4px 6px rgb(27 4 11 / 65%),
+      13px 18px 24px -6px rgb(32 4 13 / 70%),
+      30px 35px 70px -12px rgb(32 4 13 / 60%);
+  }
+
+  .tray img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+    filter: sepia(.14) saturate(.9) brightness(.93);
+  }
+
+  /* Warm reflected light follows the same direction as the light on the wall. */
+  .tray::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(132deg, rgb(243 142 101 / 17%), transparent 48%, rgb(91 14 29 / 18%));
+    box-shadow: inset 1px 1px 1px rgb(255 196 152 / 35%), inset -1px -1px 2px rgb(27 3 12 / 65%);
+  }
+</style>

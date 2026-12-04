@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import PhotoCollectionHero from '../components/PhotoCollectionHero.astro';
 import InvitationArtwork from '../components/InvitationArtwork.astro';
 import PhotoStripArtwork from '../components/PhotoStripArtwork.astro';
 import WeddingIllustrations from '../components/WeddingIllustrations.astro';
@@ -17,6 +18,7 @@ import RsvpForm from '../components/RsvpForm.astro';
   </head>
   <body>
     <main>
+      <PhotoCollectionHero />
       <div class="invitation">
         <InvitationArtwork />
       </div>
@@ -31,9 +33,9 @@ import RsvpForm from '../components/RsvpForm.astro';
 </html>
 
 <style>
-  main { --gutter: 24px; padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  main { --gutter: 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
   .invitation, .rsvp-layout { padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); }
-  .invitation { min-height: calc(100svh - 48px); display: flex; align-items: center; justify-content: center; padding-bottom: 24px; }
+  .invitation { min-height: calc(100svh - 48px); display: flex; align-items: center; justify-content: center; margin-top: 24px; padding-bottom: 24px; }
   @media (max-width: 480px) {
     main { --gutter: 12px; }
   }

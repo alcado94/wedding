@@ -12,10 +12,12 @@
   import { gsap } from 'gsap';
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    document.querySelectorAll('[data-monogram]').forEach((monogram) => {
+    const observers: IntersectionObserver[] = [];
+
+    document.querySelectorAll<SVGGElement>('[data-monogram]').forEach((monogram) => {
       const [crossbar, initials, accent] = monogram.querySelectorAll<SVGPathElement>('path');
       const strokes = [initials, crossbar, accent];
-      const handwriting = gsap.timeline({ delay: 0.3, defaults: { ease: 'none' } });
+      const handwriting = gsap.timeline({ paused: true, delay: 0.3, defaults: { ease: 'none' } });
 
       // Hide each stroke along its own length, then reveal it like a pen moving on paper.
       strokes.forEach((stroke) => {
@@ -32,7 +34,18 @@
         .set(accent, { visibility: 'visible' }, '+=0.1')
         .to(accent, { strokeDashoffset: 0, duration: 0.35 })
         .to(accent, { fillOpacity: 1, duration: 0.2 });
+
+      // Start when the visible strokes, rather than the empty SVG margins, enter view.
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        handwriting.play();
+      }, { threshold: 0.25 });
+      observer.observe(monogram);
+      observers.push(observer);
     });
+
+    return () => observers.forEach((observer) => observer.disconnect());
   });
 </script>
 
