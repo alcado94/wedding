@@ -55,6 +55,36 @@ La página se genera con **Astro** y se publica en **GitHub Pages**. Las ilustra
 - Indicar que se necesita bus sirve para planificar plazas; no reserva un trayecto. Las notas de menú recogen necesidades, sin asignar un menú desde la web.
 - La organización consulta las respuestas en Google Sheets; la web no incluye un panel de administración ni un sistema de cuentas.
 
+## Datos de la boda para una futura actualización
+
+Información de referencia para incorporar a la web cuando Alba y Alex lo indiquen.
+
+### Boda y preboda
+
+- **Boda de Alba y Alex:** sábado **11 de septiembre de 2027** en el Parador de Baiona. La ceremonia empieza a las **13:00**.
+- **Preboda:** viernes **10 de septiembre de 2027** a las **18:00** en [Faro Pequeno](https://faropequeno.com/), en Cabo Silleiro (Baiona).
+
+### Alojamiento y transporte
+
+- **Alojamiento:** hay habitaciones disponibles en el Parador de Baiona. Para reservar, los invitados deben llamar al **+34 986 355 000** e indicar que la reserva es para la **boda de Alba y Alex**. El teléfono figura en la [ficha de Turismo de Galicia](https://www.turismo.gal/recurso/-/detalle/311/parador-de-baiona?langId=es_ES&tp=22&ctre=129).
+- **Autobuses:** habrá servicio desde la **zona de Vigo hasta Baiona**. Quedan por concretar los horarios y puntos de recogida.
+
+### Formulario de asistencia
+
+- Pedir el **nombre completo** y si la persona **asistirá**.
+- Si asiste, preguntar si **necesita plaza en el autobús**, si tiene **alergias, intolerancias o una dieta especial** y si **viene con acompañantes**.
+- Por cada acompañante, solicitar el **nombre completo**, las **alergias, intolerancias o dieta especial** e indicar si es **menor de edad**.
+
+### Peluquerías en Baiona
+
+| Peluquería | Dirección | Teléfono |
+| --- | --- | --- |
+| [Estefanía](https://peluqueriaestefania.com/contacta/) | Rúa Carabela A Pinta, 5, Baiona | 986 355 033 |
+| [Corto y Cambio](https://www.paxinasgalegas.es/corto-y-cambio-638656em.html) | Marqués de Quintanar, 27, Baiona | 986 126 092 |
+| [Tutto Estilismo](https://www.paxinasgalegas.es/tutto-estilismo-232584em.html) | Porta do Sol, 30, Sabarís (Baiona) | 986 353 751 |
+
+Recomendar a los invitados que reserven cita con antelación si quieren peinarse el día de la boda.
+
 ## Criterios de éxito
 
 - Una persona invitada puede responder desde móvil o escritorio, también usando solo el teclado, sin esperar a que terminen las animaciones.
