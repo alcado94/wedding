@@ -33,13 +33,14 @@ Al trasladar los marfiles translúcidos a Figma u otra herramienta, conserva el 
 
 ## 3. Tipografía
 
-**Editorial:** `Georgia, 'Times New Roman', serif`. **Funcional:** `system-ui, sans-serif`. No se cargan archivos de fuentes ni fuentes web; las sustituciones y las métricas pueden variar por sistema operativo. El cuerpo usa interlineado `1.6`. Los `rem` se refieren al tamaño raíz del navegador; las equivalencias de esta tabla suponen una raíz de 16 px.
+**Editorial:** Cormorant Garamond Medium (`500`), en un único [WOFF2 latino de Google Fonts](public/fonts/cormorant-garamond-latin-500.woff2) servido desde el propio sitio bajo la [SIL Open Font License](public/fonts/OFL-cormorant-garamond.txt). La tipografía de respaldo es `Georgia, 'Times New Roman', serif`. **Funcional:** `system-ui, sans-serif`, con interlineado de cuerpo `1.6`. Los `rem` se refieren al tamaño raíz del navegador; las equivalencias de esta tabla suponen una raíz de 16 px.
 
 | Rol | Familia | Tamaño y tratamiento |
 | --- | --- | --- |
-| Título principal del RSVP (`h1`) | Editorial | `clamp(2rem, 6vw, 3rem)` (32–48 px), peso `400`, interlineado `1.12`, líneas equilibradas con `text-wrap: balance` |
-| Confirmación (`h2`) | Editorial | `1.8rem` (28.8 px), peso `400` |
-| Leyendas de tarjeta y acompañantes | Editorial | `1.4rem` (22.4 px), peso `400` |
+| Chapa de bienvenida | Editorial | `clamp(.875rem, 13cqi, 1.625rem)` (14–26 px), relativo al ancho de la chapa, con líneas equilibradas |
+| Título principal del RSVP (`h1`) | Editorial | `clamp(2.4rem, 1.5rem + 4vw, 4rem)` (38.4–64 px), interlineado `1.02`, líneas equilibradas |
+| Confirmación (`h2`) | Editorial | `clamp(2rem, 1.5rem + 2vw, 2.75rem)` (32–44 px), interlineado `1.02`, líneas equilibradas |
+| Leyendas de tarjeta y acompañantes | Editorial | `1.6rem` (25.6 px), interlineado `1.2` |
 | Antetítulo del formulario | Funcional | `.75rem` (12 px), mayúsculas y espaciado `.14em` |
 | Párrafos, botones y valores introducidos | Funcional | Tamaño del cuerpo; los botones y campos heredan la tipografía |
 | Etiquetas y preguntas de opción | Funcional | `.95rem` (15.2 px), interlineado `1.6` |
@@ -107,7 +108,7 @@ Los tamaños de SVG indicados abajo son **unidades del `viewBox`**, no dimension
 | Qué revisar o editar | Fuente |
 | --- | --- |
 | Orden de secciones y márgenes | [Página principal](src/pages/index.astro) |
-| Colores base, fuente funcional y foco | [Estilos globales](src/styles/global.css) |
+| Colores base, tipografías y foco | [Estilos globales](src/styles/global.css) |
 | Marcos, controles y estados del RSVP | [Formulario](src/components/RsvpForm.astro), [campos compartidos](src/components/GuestFields.astro), [CSS de campos](src/styles/rsvp-fields.css) y [controlador](src/scripts/rsvp.ts) |
 | Monograma y tira de fotomatón | [Portada](src/components/InvitationArtwork.astro), [tira](src/components/PhotoStripArtwork.astro) y [retratos](src/components/PhotoStripPortrait.astro) |
 | Cajetín de fotomatón | [Escena](src/components/PhotoCollectionHero.astro), [SVG compartido](src/components/PhotoStripPrint.astro) y [secuencia GSAP](src/scripts/photo-printer.ts) |

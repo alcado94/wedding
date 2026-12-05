@@ -1,9 +1,18 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-garamond-latin-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   background: #5c0016;
   --ivory: #fff4e8;
   --muted: #dfc4c5;
   --border: rgb(255 244 232 / 65%);
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 }
 
 * { box-sizing: border-box; }

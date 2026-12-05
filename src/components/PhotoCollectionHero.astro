@@ -129,7 +129,7 @@ const {
   .plaque-face {
     display: grid;
     justify-items: center;
-    gap: 9cqi;
+    gap: 7cqi;
     width: 100%;
     min-width: 0;
     padding: 11cqi 6cqi 9cqi;
@@ -140,10 +140,9 @@ const {
 
   .plaque-text {
     min-width: 0;
+    max-width: 13ch;
     margin: 0;
-    font: 600 clamp(.75rem, 10.5cqi, 1.25rem) / 1.28 'Helvetica Neue', Arial, sans-serif;
-    letter-spacing: .065em;
-    text-transform: uppercase;
+    font: 500 clamp(.875rem, 13cqi, 1.625rem) / .99 var(--font-editorial);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
