@@ -3,19 +3,19 @@
 .rsvp-section fieldset { min-width: 0; }
 .rsvp-section .choice-field { border: 0; padding: 0; }
 .rsvp-section .field,
-.rsvp-section .choice-field { margin: 0 0 24px; }
+.rsvp-section .choice-field { margin: 0 0 1.15rem; }
 .rsvp-section label,
 .rsvp-section .choice-field > legend { font-size: .95rem; line-height: 1.6; }
 .rsvp-section .field > label { display: block; margin-bottom: 8px; }
-.rsvp-section .required-note { color: var(--muted); font-size: .8rem; }
-.rsvp-section .hint { color: var(--muted); font-size: .85rem; line-height: 1.6; margin: 6px 0 12px; }
+.rsvp-section .required-note { color: var(--ink-soft); font-size: .8rem; }
+.rsvp-section .hint { color: var(--ink-soft); font-size: .85rem; line-height: 1.6; margin: 6px 0 12px; }
 .rsvp-section input[type='text'],
 .rsvp-section textarea {
   width: 100%;
-  border: 1px solid rgb(255 244 232 / 45%);
-  border-radius: 8px;
-  background: rgb(28 0 7 / 20%);
-  color: var(--ivory);
+  border: 1px solid #a87d7b;
+  border-radius: 4px;
+  background: #fffcf6;
+  color: var(--ink);
   padding: 12px;
   font: inherit;
 }
@@ -23,18 +23,21 @@
 .rsvp-section .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .rsvp-section .choices label {
   display: flex;
+  flex: 1 1 8rem;
   align-items: center;
   gap: 10px;
   min-height: 46px;
   padding: 10px 16px;
-  border: 1px solid rgb(255 244 232 / 35%);
-  border-radius: 8px;
+  border: 1px solid #a87d7b;
+  border-radius: 4px;
   cursor: pointer;
 }
-.rsvp-section .choices label:has(input:checked) { border-color: var(--ivory); background: rgb(255 244 232 / 10%); }
-.rsvp-section input[type='radio'] { accent-color: var(--ivory); width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
-.rsvp-section .field-error { color: #ffe0ad; font-size: .875rem; line-height: 1.5; margin: 8px 0 0; }
-.rsvp-section [aria-invalid='true'] { border-color: #ffe0ad; }
+.rsvp-section .choices label:hover { background: #faeee4; }
+.rsvp-section .choices label:has(input:checked) { border-color: var(--ink); background: var(--rose-light); }
+.rsvp-section input[type='radio'] { accent-color: var(--ink); width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+.rsvp-section .field-error { color: #921934; font-size: .875rem; line-height: 1.5; margin: 8px 0 0; }
+.rsvp-section :is([aria-invalid='true'], label:has(input[aria-invalid='true'])) { border-color: #a6223d; }
 @media (max-width: 480px) {
   .rsvp-section .choices { flex-direction: column; }
+  .rsvp-section .choices label { flex-basis: auto; }
 }

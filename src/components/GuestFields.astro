@@ -10,13 +10,13 @@ const { prefix, detailsOnly = false } = Astro.props;
   <p id={`${prefix}-name-error`} class="field-error" data-error hidden></p>
 </div>}
 <div class="field">
-  <label for={`${prefix}-dietary`}>Intolerancias o menú especial <span class="required-note">(opcional)</span></label>
+  <label for={`${prefix}-dietary`}>Alergias, intolerancias o dieta especial <span class="required-note">(opcional)</span></label>
   <p class="hint" id={`${prefix}-dietary-hint`}>Por ejemplo: sin gluten, alergia a frutos secos o menú vegetariano.</p>
   <textarea id={`${prefix}-dietary`} name={`${prefix}-dietary`} rows="3" maxlength={DIETARY_MAX_LENGTH} aria-describedby={`${prefix}-dietary-hint ${prefix}-dietary-error`}></textarea>
   <p id={`${prefix}-dietary-error`} class="field-error" data-error hidden></p>
 </div>
 <fieldset class="choice-field" data-choice>
-  <legend>¿Necesitas utilizar el bus? <span class="required-note">(obligatorio)</span></legend>
+  <legend>¿Necesitas plaza en el autobús? <span class="required-note">(obligatorio)</span></legend>
   <div class="choices">
     <label><input type="radio" name={`${prefix}-bus`} value="yes" required aria-describedby={`${prefix}-bus-error`} /> Sí</label>
     <label><input type="radio" name={`${prefix}-bus`} value="no" required aria-describedby={`${prefix}-bus-error`} /> No</label>

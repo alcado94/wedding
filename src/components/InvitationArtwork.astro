@@ -1,6 +1,6 @@
-<svg class="invitation-artwork" viewBox="0 0 1080 1498" role="img" aria-labelledby="artwork-title artwork-description" xmlns="http://www.w3.org/2000/svg">
+<svg class="invitation-artwork" viewBox="200 475 685 520" role="img" aria-labelledby="artwork-title artwork-description" xmlns="http://www.w3.org/2000/svg">
   <title id="artwork-title">A&A</title>
-  <desc id="artwork-description">Monograma caligráfico color marfil sobre fondo granate.</desc>
+  <desc id="artwork-description">Monograma caligráfico de Alba y Alex.</desc>
   <g data-monogram fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(-5 5)">
     <path d="M291 711 C246 718 218 757 231 779 C250 812 304 795 354 775 C424 746 508 698 592 690" stroke-width="7" />
     <path d="M261 945 C312 977 390 812 443 687 C467 631 501 580 520 575 C541 570 527 636 511 714 C495 794 493 851 519 865 C548 881 582 807 615 744 C646 685 679 609 697 585 C711 566 711 609 709 682 C705 777 702 852 737 900 C761 934 799 937 822 905 C854 862 861 803 842 754 C820 699 772 696 716 703 C659 710 608 736 562 762" stroke-width="10" />
@@ -11,10 +11,12 @@
 <script>
   import { gsap } from 'gsap';
 
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  if ('IntersectionObserver' in window) gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const observers: IntersectionObserver[] = [];
 
     document.querySelectorAll<SVGGElement>('[data-monogram]').forEach((monogram) => {
+      const bounds = monogram.getBoundingClientRect();
+      if (bounds.top < window.innerHeight && bounds.bottom > 0) return;
       const [crossbar, initials, accent] = monogram.querySelectorAll<SVGPathElement>('path');
       const strokes = [initials, crossbar, accent];
       const handwriting = gsap.timeline({ paused: true, delay: 0.3, defaults: { ease: 'none' } });
@@ -52,11 +54,8 @@
 <style>
   .invitation-artwork {
     display: block;
-    width: min(100%, 640px);
+    width: min(100%, 6rem);
     height: auto;
-    max-height: calc(100svh - 120px);
-    overflow: visible;
-    color: var(--ivory);
-    filter: drop-shadow(0 12px 32px rgb(28 0 7 / 18%));
+    color: var(--ink);
   }
 </style>

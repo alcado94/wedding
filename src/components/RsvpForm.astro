@@ -3,12 +3,14 @@ import GuestFields from './GuestFields.astro';
 import { NAME_MAX_LENGTH, MAX_COMPANIONS } from '../lib/rsvp';
 ---
 <section id="rsvp" class="rsvp-section" aria-labelledby="rsvp-title">
-  <div class="rsvp-frame">
+  <div class="shell rsvp-grid">
     <header class="section-heading">
-      <p class="eyebrow">Nos encantará compartirlo contigo</p>
-      <h1 id="rsvp-title">Confirma tu asistencia</h1>
+      <p class="eyebrow chapter">04 <span></span> La respuesta</p>
+      <h2 class="display" id="rsvp-title">Confirma tu asistencia<span aria-hidden="true">.</span></h2>
       <p>Cuéntanos si vendrás y ayúdanos a preparar cada detalle.</p>
+      <div class="rsvp-seal" aria-hidden="true">A<span>&amp;</span>A</div>
     </header>
+  <div class="rsvp-frame">
     <noscript><p>Activa JavaScript para completar el formulario y añadir acompañantes.</p></noscript>
     <form data-rsvp-form>
       <fieldset class="guest-card">
@@ -49,11 +51,13 @@ import { NAME_MAX_LENGTH, MAX_COMPANIONS } from '../lib/rsvp';
         </div>
       </fieldset>
       <p class="field-error" data-form-error role="alert" hidden></p>
-      <button type="submit" class="button button-primary" data-submit disabled>Enviar respuesta</button>
-      <p class="hint review-hint">Comprueba los datos antes de enviar. Una vez registrada, no podrás modificar tu respuesta desde la web.</p>
+      <div class="submit-area">
+        <button type="submit" class="button button-primary" data-submit disabled>Enviar respuesta</button>
+        <p class="hint review-hint">Comprueba los datos antes de enviar. Una vez registrada, no podrás modificar tu respuesta desde la web.</p>
+      </div>
     </form>
     <section data-summary hidden aria-labelledby="summary-title" tabindex="-1">
-      <h2 id="summary-title">¡Respuesta recibida!</h2>
+      <h3 id="summary-title">¡Respuesta recibida!</h3>
       <p data-summary-intro></p>
       <div data-summary-guests></div>
       <p>Tu respuesta se ha guardado correctamente. Si necesitas corregir algún dato, contacta con nosotros.</p>
@@ -68,43 +72,54 @@ import { NAME_MAX_LENGTH, MAX_COMPANIONS } from '../lib/rsvp';
       </fieldset>
     </template>
   </div>
+  </div>
 </section>
 
 <script src="../scripts/rsvp.ts"></script>
 
 <style>
-  .rsvp-section { width: min(100%, 760px); margin: 0 auto; padding: 32px 0 64px; scroll-margin-top: 24px; }
-  .rsvp-frame { border: 1px solid var(--border); border-radius: 30px; padding: clamp(24px, 6vw, 56px); position: relative; }
-  .rsvp-frame::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgb(255 244 232 / 25%); border-radius: 24px; pointer-events: none; }
-  .section-heading { text-align: center; margin-bottom: 28px; }
-  .eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; text-wrap: balance; }
-  h1, h2, .guest-card > legend, .companions-title { font-family: var(--font-editorial); font-weight: 500; }
-  h1, h2 { line-height: 1.02; text-wrap: balance; }
-  h1 { font-size: clamp(2.4rem, 1.5rem + 4vw, 4rem); margin: .2em 0; }
-  h2 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); margin: 0 0 .4em; }
-  .section-heading > p:last-child { color: var(--muted); max-width: 42ch; margin-inline: auto; text-wrap: pretty; }
-  .guest-card { border: 1px solid rgb(255 244 232 / 25%); border-radius: 16px; padding: 20px; margin: 24px 0; }
-  .guest-card > legend, .companions-title { font-size: 1.6rem; line-height: 1.2; padding: 0 8px; }
-  .conditional-fields { border: 0; padding: 0; margin: 0; }
+  .rsvp-section { isolation: isolate; position: relative; padding-block: clamp(3.75rem, 8vw, 7.5rem); background: radial-gradient(ellipse at 29% 21%, #792b42, #5c0016 62%, #420010); }
+  .rsvp-grid { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: clamp(1.7rem, 5vw, 4.5rem); align-items: start; }
+  .section-heading { padding-top: clamp(.5rem, 3vw, 2.25rem); }
+  .section-heading .chapter, .section-heading .display > span { color: var(--rose); }
+  .section-heading > p:last-of-type { max-width: 32ch; color: var(--muted); text-wrap: pretty; }
+  .rsvp-seal { display: grid; place-content: center; grid-auto-flow: column; align-items: baseline; width: 4.6rem; aspect-ratio: 1; margin-top: 2rem; border: 1px solid #d89c987a; border-radius: 50%; box-shadow: inset 0 0 0 4px #6b1830, inset 0 0 0 5px #d89c983d; color: var(--rose); font: 500 1.65rem / 1 var(--font-editorial); transform: rotate(-12deg); }
+  .rsvp-seal span { font-size: .72em; }
+  .rsvp-frame { position: relative; min-width: 0; color-scheme: light; color: var(--ink); background: #fff7ec; border: 1px solid #f1d3c5; padding: clamp(1.25rem, 3.3vw, 2.65rem); box-shadow: 0 1.25rem 3.5rem rgb(40 0 11 / 28%); }
+  .rsvp-frame::before { content: ''; position: absolute; inset: 6px; border: 1px solid var(--paper-rule); pointer-events: none; }
+  #summary-title, .guest-card > legend, .companions-title { font-family: var(--font-editorial); font-weight: 500; }
+  #summary-title { font-size: clamp(2.3rem, 1.5rem + 2vw, 3.5rem); line-height: 1; margin: 0 0 .4em; }
+  .guest-card { border: 0; padding: 0; margin: 0; }
+  .guest-card > legend, .companions-title { padding: 0; margin-bottom: .9rem; font-size: 2rem; line-height: 1; }
+  .conditional-fields { border: 0; border-top: 1px solid var(--paper-rule); padding: 1.15rem 0 0; margin: .3rem 0 0; }
+  [data-companions-section] { border-top: 0; padding-top: 0; margin-top: 1.4rem; }
+  [data-guest] { padding: 1rem; border: 1px solid var(--paper-rule); margin: 1.25rem 0 0; background: #f7eade; }
+  [data-guest] > legend { padding-inline: .35rem; margin-bottom: 0; font-size: 1.65rem; }
   .guest-card > :last-child { margin-bottom: 0; }
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border: 1px solid var(--ivory); border-radius: 999px; font: inherit; cursor: pointer; text-decoration: none; }
-  .button-primary { background: var(--ivory); color: #5c0016; }
-  .button-secondary { background: transparent; color: var(--ivory); }
-  .button:hover:not(:disabled) { box-shadow: 0 0 0 3px rgb(255 244 232 / 15%); }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .65rem 1.1rem; border: 1px solid var(--ink); border-radius: 999px; font: inherit; font-size: .875rem; font-weight: 650; cursor: pointer; text-decoration: none; }
+  .button-primary { background: var(--ink); color: var(--ivory); }
+  .button-secondary { background: transparent; color: var(--ink); }
+  .button-primary:hover:not(:disabled) { background: #7c2539; }
+  .button-secondary:hover:not(:disabled) { background: var(--rose-light); }
   .button:disabled { opacity: .5; cursor: not-allowed; }
-  .companion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 24px 0 32px; }
+  .companion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin: 1.25rem 0 0; }
   .companion-actions p { margin: 0; }
-  .remove-button { background: none; border: 0; color: var(--ivory); font: inherit; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; padding: 8px 0; cursor: pointer; }
-  .review-hint { margin-top: 12px; }
+  .remove-button { background: none; border: 0; color: var(--ink); font: inherit; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; padding: 8px 0; cursor: pointer; }
+  .submit-area { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--paper-rule); }
+  .submit-area .review-hint { margin: .65rem 0 0; text-wrap: pretty; }
   [data-summary] { scroll-margin-top: 32px; overflow-wrap: anywhere; }
   [data-summary]:focus { outline: none; }
   /* Summary articles are created in the browser, outside Astro's CSS scope. */
-  [data-summary] :global(.summary-guest) { border-bottom: 1px solid rgb(255 244 232 / 25%); padding: 12px 0; }
+  [data-summary] :global(.summary-guest) { border-bottom: 1px solid var(--paper-rule); padding: 12px 0; }
   [data-summary] :global(.summary-guest h3) { font-size: 1rem; }
   [data-summary] :global(.summary-guest p) { white-space: pre-wrap; line-height: 1.6; }
+  @media (max-width: 48rem) {
+    .rsvp-grid { grid-template-columns: minmax(0, 1fr); }
+    .rsvp-seal { display: none; }
+  }
   @media (max-width: 480px) {
-    .guest-card { border: 0; border-top: 1px solid rgb(255 244 232 / 25%); border-radius: 0; padding: 16px 0; }
-    .rsvp-frame { padding: 28px 16px; }
+    .rsvp-frame { padding: 1.25rem .95rem; }
+    [data-guest] { padding: .75rem; }
     .button { width: 100%; }
   }
 </style>

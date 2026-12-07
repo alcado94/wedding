@@ -1,0 +1,31 @@
+---
+import CoupeGlasses from './wedding-illustrations/CoupeGlasses.astro';
+import ReceptionTable from './wedding-illustrations/ReceptionTable.astro';
+import WeddingCar from './wedding-illustrations/WeddingCar.astro';
+import WeddingRings from './wedding-illustrations/WeddingRings.astro';
+
+const motifs = {
+  glasses: { Artwork: CoupeGlasses, viewBox: '72 786 181 156' },
+  table: { Artwork: ReceptionTable, viewBox: '90 202 190 139' },
+  car: { Artwork: WeddingCar, viewBox: '235 485 294 293' },
+  rings: { Artwork: WeddingRings, viewBox: '310 822 157 110' },
+};
+
+interface Props { motif: keyof typeof motifs }
+const { Artwork, viewBox } = motifs[Astro.props.motif];
+---
+
+<svg class="wedding-motif" viewBox={viewBox} aria-hidden="true" focusable="false">
+  <Artwork />
+</svg>
+
+<script>
+  import { animateWeddingIllustrations } from '../scripts/wedding-illustrations';
+  document.querySelectorAll<SVGSVGElement>('svg.wedding-motif').forEach(animateWeddingIllustrations);
+</script>
+
+<style>
+  .wedding-motif { display: block; width: var(--motif-width, 100%); height: var(--motif-height, auto); color: var(--ink); }
+  .wedding-motif :global([data-illustration]) { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .wedding-motif :global(.ink-accent) { fill: currentColor; stroke: none; }
+</style>
