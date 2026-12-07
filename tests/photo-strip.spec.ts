@@ -14,12 +14,7 @@ test('the photobooth strip draws on entry', async ({ page }) => {
   const bounds = await artwork.boundingBox();
   expect(bounds).not.toBeNull();
   expect(bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-  // Measure the SVG itself, before the postcard's decorative rotation.
-  const aspect = await artwork.evaluate((svg) => {
-    const { width, height } = getComputedStyle(svg);
-    return parseFloat(height) / parseFloat(width);
-  });
-  expect(aspect).toBeCloseTo(1194 / 672, 2);
+  expect(bounds!.height / bounds!.width).toBeCloseTo(1308 / 736, 2);
 });
 
 test('the photobooth strip is complete immediately with reduced motion', async ({ page }) => {

@@ -1,0 +1,78 @@
+---
+import CakeSlice from './wedding-illustrations/CakeSlice.astro';
+import Candelabrum from './wedding-illustrations/Candelabrum.astro';
+import Cocktail from './wedding-illustrations/Cocktail.astro';
+import CoupeGlasses from './wedding-illustrations/CoupeGlasses.astro';
+import Cutlery from './wedding-illustrations/Cutlery.astro';
+import IceBucket from './wedding-illustrations/IceBucket.astro';
+import Lemon from './wedding-illustrations/Lemon.astro';
+import Pears from './wedding-illustrations/Pears.astro';
+import PlaceCards from './wedding-illustrations/PlaceCards.astro';
+import ReceptionTable from './wedding-illustrations/ReceptionTable.astro';
+import Saxophone from './wedding-illustrations/Saxophone.astro';
+import WeddingCake from './wedding-illustrations/WeddingCake.astro';
+import WeddingCar from './wedding-illustrations/WeddingCar.astro';
+import WeddingRings from './wedding-illustrations/WeddingRings.astro';
+---
+
+<section class="illustrations" id="ilustraciones" aria-label="Ilustraciones de la boda">
+  <svg class="artwork" width="736" height="981" viewBox="0 0 736 981" role="img" aria-labelledby="illustrations-title illustrations-description" xmlns="http://www.w3.org/2000/svg">
+    <title id="illustrations-title">Lámina de ilustraciones de la boda</title>
+    <desc id="illustrations-description">Catorce dibujos a tinta rojiza sobre papel: peras con lazos, tarjetas de los novios, una copa de cóctel, una mesa con silla, un saxofón, una cubitera, un limón, una porción de tarta, un candelabro, un coche nupcial, una tarta de boda, dos copas, dos anillos y cubiertos con un lazo.</desc>
+    <defs>
+      <filter id="illustrations-paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".58 .42" numOctaves="3" seed="12" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <pattern id="illustrations-paper" width="128" height="128" patternUnits="userSpaceOnUse">
+        <rect width="128" height="128" filter="url(#illustrations-paper-grain)" opacity=".14" />
+      </pattern>
+      <radialGradient id="illustrations-blue-glow">
+        <stop stop-color="#9baafc" stop-opacity=".36" />
+        <stop offset="1" stop-color="#c6d4ff" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="illustrations-gold-glow">
+        <stop stop-color="#f9dea0" stop-opacity=".45" />
+        <stop offset="1" stop-color="#fff5cb" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <g aria-hidden="true">
+      <rect width="736" height="981" fill="url(#illustrations-paper)" />
+      <circle cx="175" cy="15" r="19" fill="url(#illustrations-blue-glow)" />
+      <circle cx="102" cy="597" r="33" fill="url(#illustrations-blue-glow)" />
+      <circle cx="707" cy="138" r="34" fill="url(#illustrations-gold-glow)" />
+      <circle cx="574" cy="307" r="57" fill="url(#illustrations-gold-glow)" />
+      <circle cx="597" cy="713" r="16" fill="url(#illustrations-gold-glow)" />
+      <path d="M175 6l1 18m-8-13 15 8m-14 3 12-15 M102 587v20m-9-15 17 10m-15 2 14-14" fill="none" stroke="#a9bbff" stroke-opacity=".35" />
+      <path d="M707 123v30m-13-24 26 18m-27-1 27-16" fill="none" stroke="#f6dea4" stroke-opacity=".35" />
+    </g>
+    <Pears />
+    <PlaceCards />
+    <Cocktail />
+    <ReceptionTable />
+    <Saxophone />
+    <IceBucket />
+    <Lemon />
+    <CakeSlice />
+    <Candelabrum />
+    <WeddingCar />
+    <WeddingCake />
+    <CoupeGlasses />
+    <WeddingRings />
+    <Cutlery />
+  </svg>
+</section>
+
+<script>
+  import { animateWeddingIllustrations } from '../scripts/wedding-illustrations';
+
+  const artwork = document.querySelector<SVGSVGElement>('#ilustraciones .artwork');
+  if (artwork) animateWeddingIllustrations(artwork);
+</script>
+
+<style>
+  .illustrations { color: #842e24; background: #f7f6f3; }
+  .artwork { display: block; width: min(100%, 736px); height: auto; margin-inline: auto; }
+  .artwork :global([data-illustration]) { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .artwork :global(.ink-accent) { fill: currentColor; stroke: none; }
+</style>

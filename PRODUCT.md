@@ -15,14 +15,14 @@ La acción principal es **«Confirma tu asistencia»**. El formulario está al f
 
 ## Contenido y experiencia (What)
 
-La web es una sola página. Desde la portada se puede ir directamente al formulario o recorrer la invitación, el programa y la guía de invitados.
+La web es una sola página. Desde la portada se baja por las ilustraciones hasta el formulario.
 
 | Sección | Qué muestra |
 | --- | --- |
-| Portada | Alba y Alex, fecha, lugar y acceso al RSVP junto al fotomatón que imprime tres fotos en blanco y negro. |
-| La invitación | Monograma caligráfico, mensaje de la pareja y tira con tres retratos ilustrados. |
-| La celebración | Preboda en Faro Pequeno y boda en el Parador de Baiona, con sus horarios, dibujos a tinta y una acuarela animada del Parador. |
-| Guía de invitados | Cómo reservar alojamiento, qué se sabe del autobús y peluquerías recomendadas con enlaces de contacto. |
+| Portada | Monograma caligráfico de A&A en marfil sobre fondo granate. |
+| Fotomatón | Tira con tres retratos ilustrados y un corazón al pie. El componente admite sustituir los retratos por fotos, pero la página actual usa los dibujos. |
+| Ilustraciones | Lámina con 14 motivos de boda dibujados a tinta rojiza sobre papel. |
+| Acuarela | Castillo junto al mar, presentado como acuarela del parador. Los trazos y el color revelan la imagen original. |
 | RSVP | Formulario, estado de envío y, tras el guardado, resumen de la respuesta con su referencia. |
 
 El diseño toma como referencia la papelería de boda: trazo a mano, textura de papel y una paleta granate y marfil. Las piezas visuales se adaptan al ancho de pantalla y se muestran completas con movimiento reducido o sin JavaScript. El formulario está en español, se puede recorrer con teclado y usa etiquetas, mensajes de error junto a los campos y avisos para lectores de pantalla. El envío requiere JavaScript y conexión con el servicio de guardado.
@@ -51,11 +51,13 @@ La página se genera con **Astro** y se publica en **GitHub Pages**. Las ilustra
 
 ## Alcance actual
 
-- La web publica la fecha y los horarios de la preboda y la ceremonia. La acuarela es una ilustración, no una indicación de cómo llegar. Los horarios y puntos de recogida del bus todavía no están concretados.
+- La web muestra una invitación visual y recoge el RSVP. No publica fecha, horarios, dirección, mapa ni detalles del servicio de bus. La acuarela es una ilustración, no una indicación de cómo llegar.
 - Indicar que se necesita bus sirve para planificar plazas; no reserva un trayecto. Las notas de menú recogen necesidades, sin asignar un menú desde la web.
 - La organización consulta las respuestas en Google Sheets; la web no incluye un panel de administración ni un sistema de cuentas.
 
-## Datos de la boda publicados
+## Datos de la boda para una futura actualización
+
+Información de referencia para incorporar a la web cuando Alba y Alex lo indiquen.
 
 ### Boda y preboda
 
@@ -67,6 +69,12 @@ La página se genera con **Astro** y se publica en **GitHub Pages**. Las ilustra
 - **Alojamiento:** hay habitaciones disponibles en el Parador de Baiona. Para reservar, los invitados deben llamar al **+34 986 355 000** e indicar que la reserva es para la **boda de Alba y Alex**. El teléfono figura en la [ficha de Turismo de Galicia](https://www.turismo.gal/recurso/-/detalle/311/parador-de-baiona?langId=es_ES&tp=22&ctre=129).
 - **Autobuses:** habrá servicio desde la **zona de Vigo hasta Baiona**. Quedan por concretar los horarios y puntos de recogida.
 
+### Formulario de asistencia
+
+- Pedir el **nombre completo** y si la persona **asistirá**.
+- Si asiste, preguntar si **necesita plaza en el autobús**, si tiene **alergias, intolerancias o una dieta especial** y si **viene con acompañantes**.
+- Por cada acompañante, solicitar el **nombre completo**, las **alergias, intolerancias o dieta especial** e indicar si es **menor de edad**.
+
 ### Peluquerías en Baiona
 
 | Peluquería | Dirección | Teléfono |
@@ -76,10 +84,6 @@ La página se genera con **Astro** y se publica en **GitHub Pages**. Las ilustra
 | [Tutto Estilismo](https://www.paxinasgalegas.es/tutto-estilismo-232584em.html) | Porta do Sol, 30, Sabarís (Baiona) | 986 353 751 |
 
 Recomendar a los invitados que reserven cita con antelación si quieren peinarse el día de la boda.
-
-## Pendiente de una futura actualización
-
-- Incorporar al RSVP la opción de indicar si un acompañante es menor de edad. El formulario publicado conserva los datos y el contrato descritos arriba.
 
 ## Criterios de éxito
 

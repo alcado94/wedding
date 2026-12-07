@@ -20,13 +20,14 @@ const artworkUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/acuarela-cast
     --paper: #fdfaf7;
     color-scheme: light;
     background: var(--paper);
-    border: 1px solid var(--paper-rule);
+    padding-block: clamp(2.5rem, 6vw, 5.75rem) clamp(2rem, 5vw, 4rem);
+    margin-block: clamp(1.75rem, 5vw, 4.5rem);
     scroll-margin-top: 1rem;
   }
   .watercolor-stage {
     position: relative;
     isolation: isolate;
-    width: 100%;
+    width: min(calc(100% - clamp(1rem, 6vw, 6rem)), 1586px);
     aspect-ratio: 1586 / 992;
     margin: 0 auto;
   }
