@@ -19,9 +19,11 @@ La web es una sola página. Desde la portada se baja por las ilustraciones hasta
 
 | Sección | Qué muestra |
 | --- | --- |
+| Recogida de fotos | Una chapa de bienvenida y un cajetín metálico que imprime tres fotos en blanco y negro. |
 | Portada | Monograma caligráfico de A&A en marfil sobre fondo granate. |
 | Fotomatón | Tira con tres retratos ilustrados y un corazón al pie. El componente admite sustituir los retratos por fotos, pero la página actual usa los dibujos. |
 | Ilustraciones | Lámina con 14 motivos de boda dibujados a tinta rojiza sobre papel. |
+| Fotomatón ilustrado | Una versión a tinta del cajetín de bienvenida, con la misma tira de fotos y animación de impresión. |
 | Acuarela | Castillo junto al mar, presentado como acuarela del parador. Los trazos y el color revelan la imagen original. |
 | RSVP | Formulario, estado de envío y, tras el guardado, resumen de la respuesta con su referencia. |
 

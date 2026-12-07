@@ -4,10 +4,10 @@ Guía de referencia para reproducir y revisar **la web actual** de [loquepasaesq
 
 ## 1. Dirección visual
 
-La web traslada al navegador la estética de la papelería de boda: monograma caligráfico, retratos a tinta, motivos dibujados a mano y acuarela. La composición alterna el fondo granate de la portada y del RSVP con tres piezas sobre papel, a ancho de pantalla. La jerarquía se construye con el contraste entre fondos, el espacio en blanco y el cambio de escala; las piezas visuales no llevan titulares visibles ni controles.
+La web traslada al navegador la estética de la papelería de boda: monograma caligráfico, retratos a tinta, motivos dibujados a mano y acuarela. La composición alterna el fondo granate de la portada y del RSVP con piezas sobre papel, a ancho de pantalla. La jerarquía se construye con el contraste entre fondos, el espacio en blanco y el cambio de escala; las piezas visuales no llevan titulares visibles ni controles.
 
 - **Identidad:** el monograma A&A es un dibujo vectorial, no una tipografía ni texto editable. En la portada aparece solo sobre granate; el marco doble se reserva para el formulario.
-- **Composición:** una columna centrada, con ilustraciones a sangre en sus secciones y contenido funcional con márgenes laterales. El orden es cajetín → monograma → tira de fotomatón → lámina → acuarela → RSVP.
+- **Composición:** una columna centrada, con ilustraciones a sangre en sus secciones y contenido funcional con márgenes laterales. El orden es cajetín metálico → monograma → tira de fotomatón → lámina → cajetín ilustrado → acuarela → RSVP.
 - **Jerarquía de acciones:** se llega al RSVP desplazándose por la página. En el formulario, el botón de relleno marfil señala la acción principal; las acciones de añadir y eliminar tienen menos peso visual.
 - **Tono:** español, cercano y directo. Las instrucciones aparecen donde hacen falta (obligatoriedad, ejemplo de menú, límite de acompañantes, confirmación y reintento).
 
@@ -26,10 +26,10 @@ La web traslada al navegador la estética de la papelería de boda: monograma ca
 | Opciones de radio | Borde al `35%` de marfil; selección con borde marfil y fondo marfil al `10%` |
 | Botón en hover / deshabilitado | Halo de `3 px` de marfil al `15%` / opacidad `0.5` |
 | Fotomatón | Papel `#e4dcd1`; tinta `#861b20` |
-| Lámina de boda | Papel `#f7f6f3`; tinta `#842e24`; brillos puntuales `#9baafc` y `#f9dea0`; destellos `#a9bbff` y `#f6dea4` |
+| Lámina de boda y cajetín ilustrado | Papel `#f7f6f3`; tinta `#842e24`. La lámina añade brillos `#9baafc` y `#f9dea0` y destellos `#a9bbff` y `#f6dea4`. |
 | Acuarela | Papel `#fdfaf7`; el color del dibujo viene del WebP original |
 
-Al trasladar los marfiles translúcidos a Figma u otra herramienta, conserva el alfa y superpón cada color sobre su fondo real. La interfaz declara `color-scheme: dark`; la sección de acuarela declara `light`. No hay selector de tema.
+Al trasladar los marfiles translúcidos a Figma u otra herramienta, conserva el alfa y superpón cada color sobre su fondo real. La interfaz declara `color-scheme: dark`; el cajetín ilustrado y la acuarela declaran `light`. No hay selector de tema.
 
 ## 3. Tipografía
 
@@ -93,11 +93,12 @@ Los tamaños de SVG indicados abajo son **unidades del `viewBox`**, no dimension
 | Monograma | SVG `1080 × 1498`; caligrafía en curvas Bézier con tres trazos de grosor `10` (iniciales), `7` (travesaño) y `3` (remate), y sombra `0 12px 32px rgb(28 0 7 / 18%)`. | GSAP simula escritura con `stroke-dasharray` y `stroke-dashoffset`: retraso inicial de `0.3 s`, iniciales `3 s`, travesaño `.9 s` tras una pausa de `.12 s`, y remate `.35 s` más `.2 s` de relleno tras una pausa de `.1 s`. |
 | Fotomatón | SVG con `viewBox` de `672 × 1194` centrado en el plano original, trazo exterior `3.65`, tres ventanas de borde irregular y corazón. Las ventanas son de `184 × 194`, `183 × 193` y `185 × 191` unidades de arriba abajo. Los retratos usan siluetas de tinta y trazos claros de textura. | GSAP dibuja el contorno en `1.05 s`; las ventanas se revelan de arriba abajo en `.55 s` cada una, escalonadas `.35 s`. El corazón aparece entre `1.55` y `1.95 s` desde el inicio. La entrada se activa una vez al cruzar el umbral del observador; si la pieza ya está cerca de la vista inicial (`top < 90%` del alto) se conserva completa. |
 | Lámina | SVG `736 × 981`: 14 motivos en una sola composición, con remates redondos, tinta heredada y pequeños rellenos sólidos. Grano monocromo por `feTurbulence`, en patrón de `128 × 128` al `14%` de opacidad, sobre el papel con destellos y brillos radiales. | Un `IntersectionObserver` activa cada motivo de forma independiente y una sola vez. GSAP dibuja los trazos con `power1.inOut`, tiempos por longitud con tope de `.72 s` por trazo y escalonado de hasta `.085 s`; los rellenos aparecen al final. Los motivos ya en pantalla al entrar se mantienen completos. |
+| Cajetín ilustrado | La chapa y la bandeja son SVG con contornos irregulares, sombreado a rayas y rellenos en tonos cálidos. Conserva la proporción de la bandeja metálica y la misma tira de tres fotos en blanco y negro. | Comparte la secuencia de impresión con el cajetín metálico y se activa de forma independiente al entrar en pantalla. |
 | Acuarela | WebP de `1586 × 992 px` y Canvas 2D de la misma resolución superpuesto a la imagen. Se extrae una máscara de lápiz del contraste local del original y se combinan dos máscaras de progreso de `396 × 248`. | Cuando se ve al menos el `24%` del escenario después de cargar la imagen, un ciclo de `requestAnimationFrame` reproduce unos `2.5 s`: lápiz primero y veladuras solapadas después. Las máscaras cambian la opacidad sin mover ni recolorear píxeles. Al terminar (o al activar movimiento reducido), vuelve a mostrarse el `<img>` original. |
 
 **Recursos editables:** los 14 motivos viven en [su carpeta de componentes](src/components/wedding-illustrations/) y se posicionan en un único plano SVG. El fotomatón usa tres retratos vectoriales; si se sustituyen, cada ventana admite una foto o `null`, mantiene el recorte centrado sin deformación (`xMidYMid slice`) y conserva el marco y el corazón. Se debe actualizar la descripción accesible al cambiar los retratos. La [acuarela original](public/acuarela-castillo.webp) se carga de forma diferida; la ubicación de las veladuras está vinculada a esa imagen y necesita revisarse si se cambia la composición. Los SVG tienen título y descripción accesible; el lienzo es decorativo para lectores de pantalla y la imagen tiene texto alternativo.
 
-**Fotos del cajetín:** los [WebP de impresión](public/fotomaton/) están en orden de arriba abajo: salida con confeti, abrazo con ramo y beso en el andén. Cada archivo se prepara a `414 × 432 px` con un recorte propio, sin los indicadores de las capturas, y las tres fotos se muestran en blanco y negro. Las rutas y la descripción accesible se editan en [la página principal](src/pages/index.astro).
+**Fotos de los cajetines:** los [WebP de impresión](public/fotomaton/) están en orden de arriba abajo: salida con confeti, abrazo con ramo y beso en el andén. Cada archivo se prepara a `414 × 432 px` con un recorte propio, sin los indicadores de las capturas, y las tres fotos se muestran en blanco y negro. Las rutas y la descripción accesible se editan en [la página principal](src/pages/index.astro).
 
 **Chapa del cajetín:** [la textura WebP](public/fotomaton/chapa.webp) conserva el metal de la referencia `4.png`. El mensaje se muestra como texto HTML y se edita con `plaqueText` en [la página principal](src/pages/index.astro). Si cambias de idioma, ajusta también `plaqueLanguage`.
 
@@ -111,7 +112,7 @@ Los tamaños de SVG indicados abajo son **unidades del `viewBox`**, no dimension
 | Colores base, tipografías y foco | [Estilos globales](src/styles/global.css) |
 | Marcos, controles y estados del RSVP | [Formulario](src/components/RsvpForm.astro), [campos compartidos](src/components/GuestFields.astro), [CSS de campos](src/styles/rsvp-fields.css) y [controlador](src/scripts/rsvp.ts) |
 | Monograma y tira de fotomatón | [Portada](src/components/InvitationArtwork.astro), [tira](src/components/PhotoStripArtwork.astro) y [retratos](src/components/PhotoStripPortrait.astro) |
-| Cajetín de fotomatón | [Escena](src/components/PhotoCollectionHero.astro), [SVG compartido](src/components/PhotoStripPrint.astro) y [secuencia GSAP](src/scripts/photo-printer.ts) |
+| Cajetines de fotomatón | [Escena](src/components/PhotoCollectionHero.astro), [bandeja ilustrada](src/components/PhotoTrayIllustration.astro), [tira compartida](src/components/PhotoStripPrint.astro) y [secuencia GSAP](src/scripts/photo-printer.ts) |
 | Composición y animación de la lámina | [Lámina](src/components/WeddingIllustrations.astro) y [animación por motivo](src/scripts/wedding-illustrations.ts) |
 | Render de la acuarela | [Escenario](src/components/WatercolorArtwork.astro) y [motor de revelado](src/scripts/watercolor.ts) |
 

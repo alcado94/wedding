@@ -3,20 +3,25 @@ import { Image } from 'astro:assets';
 import type { ComponentProps } from 'astro/types';
 import tray from '../../Diseño sin título.png';
 import PhotoStripPrint from './PhotoStripPrint.astro';
+import PhotoTrayIllustration from './PhotoTrayIllustration.astro';
 
 type Props = Pick<ComponentProps<typeof PhotoStripPrint>, 'photos' | 'description'> & {
   plaqueText: string;
   plaqueLanguage?: string;
+  variant?: 'metal' | 'illustrated';
 };
 const {
   photos,
   description = 'Una tira de tres retratos de A&A con un corazón al pie.',
   plaqueText,
   plaqueLanguage,
+  variant = 'metal',
 } = Astro.props;
+const illustrated = variant === 'illustrated';
 ---
 
-<section class="photo-collection" data-photo-printer aria-label="Recogida de fotos">
+<section class:list={['photo-collection', { illustrated }]} id={illustrated ? 'fotomaton-ilustrado' : undefined}
+  data-photo-printer aria-label={illustrated ? 'Fotomatón ilustrado' : 'Recogida de fotos'}>
   <script is:inline>
     // Hide the paper before first paint, but fail open if the animation bundle does not arrive.
     (() => {
@@ -31,19 +36,28 @@ const {
   <div class="scene">
     <div class="assembly">
       <div class="plaque">
+        {illustrated && <svg class="plaque-outline" viewBox="0 0 226 208" aria-hidden="true">
+          <path class="plaque-stock" d="M5 10 Q5 5 12 5 C69 7 157 3 216 6 Q222 7 222 14 C221 70 224 145 221 197 Q221 203 214 203 C164 202 63 206 13 203 Q5 203 5 196 C4 149 6 69 5 10Z" />
+          <path class="plaque-rule" d="M14 23 Q23 23 23 15 C88 16 132 13 204 15 Q204 23 213 25 C212 77 215 147 212 184 Q204 185 202 194 C151 193 80 197 24 194 Q23 186 14 185 C15 130 13 69 14 23Z M8 194 Q9 199 15 199 L60 199 M218 12 Q220 37 218 51" />
+          <path class="plaque-rivets" d="M13 14h.4 M214 14h.4 M13 194h.4 M213 194h.4" />
+        </svg>}
         <div class="plaque-face">
           <p class="plaque-text" lang={plaqueLanguage}>{plaqueText}</p>
           <svg class="plaque-arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M9 4h6v9h5l-8 8-8-8h5z" />
+            {illustrated
+              ? <path d="M12.1 3.5 Q11.7 11 12 19.8 M5.8 13.5 Q9.2 15.6 12 20 Q14.6 15.9 18.4 13.1" />
+              : <path fill="currentColor" d="M9 4h6v9h5l-8 8-8-8h5z" />}
           </svg>
         </div>
       </div>
-      <div class="tray" data-print-tray role="img" aria-label={`Cajetín metálico de fotomatón. ${description}`}>
-        <Image class="metal" src={tray} format="webp" quality={88} loading="eager" fetchpriority="high" alt="" />
+      <div class="tray" data-print-tray role="img" aria-label={`Cajetín ${illustrated ? 'dibujado a tinta' : 'metálico'} de fotomatón. ${description}`}>
+        {illustrated
+          ? <PhotoTrayIllustration />
+          : <Image class="metal" src={tray} format="webp" quality={88} loading="eager" fetchpriority="high" alt="" />}
         <div class="aperture" aria-hidden="true">
           <div class="contact-shadow" data-paper-contact></div>
           <div class="paper-feed" data-paper-feed>
-            <PhotoStripPrint id="hero-print" {photos} physical />
+            <PhotoStripPrint id={illustrated ? 'illustrated-print' : 'hero-print'} {photos} physical />
           </div>
         </div>
         <div class="slot-lip" aria-hidden="true"></div>
@@ -102,7 +116,7 @@ const {
   .assembly {
     display: grid;
     justify-items: center;
-    width: min(max(34cqi, 10.5rem), 57cqi, calc((100svh - 2 * var(--scene-gutter)) * .34));
+    width: min(max(34cqi, 10.5rem), 57cqi, calc((100svh - 2 * var(--scene-gutter)) * var(--assembly-scale, .34)));
   }
 
   .plaque {
@@ -245,6 +259,71 @@ const {
     pointer-events: none;
     background: linear-gradient(180deg, rgb(15 10 16 / 91%), rgb(24 12 18 / 68%) 20%, rgb(33 15 20 / 23%) 64%, transparent);
     border-radius: 0 0 25% 7%;
+  }
+
+  .illustrated {
+    --assembly-scale: .30;
+    --ink: #842e24;
+    color: var(--ink);
+    background: #f7f6f3;
+    color-scheme: light;
+  }
+
+  .illustrated::before {
+    background: radial-gradient(ellipse at 50% 46%, #eee0d5, transparent 70%);
+  }
+
+  .illustrated::after {
+    mask-image: none;
+    opacity: .16;
+    mix-blend-mode: multiply;
+  }
+
+  .illustrated .plaque {
+    position: relative;
+    color: inherit;
+    background: none;
+    box-shadow: none;
+  }
+
+  .plaque-outline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .plaque-stock { fill: #f9f0e5; stroke-width: 2.8; }
+  .plaque-rule { opacity: .62; stroke-width: 1.2; }
+  .plaque-rivets { stroke-width: 3.6; }
+
+  .illustrated .plaque-face {
+    position: relative;
+    gap: 5cqi;
+    padding-inline: 12cqi;
+    mix-blend-mode: normal;
+  }
+
+  .illustrated .plaque-arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .illustrated .tray { background: none; box-shadow: none; }
+  .illustrated .tray::before { content: none; }
+  .illustrated .aperture { background: none; }
+  .illustrated .aperture::after {
+    background: linear-gradient(180deg, rgb(95 31 25 / 40%), transparent 68%);
+  }
+  .illustrated .slot-lip {
+    background: linear-gradient(180deg, rgb(95 31 25 / 62%), rgb(95 31 25 / 12%) 40%, transparent 62%);
   }
 
   @media (prefers-reduced-motion: no-preference) {

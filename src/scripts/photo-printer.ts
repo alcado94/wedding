@@ -1,13 +1,11 @@
 import { gsap } from 'gsap';
 
-const printer = document.querySelector<HTMLElement>('[data-photo-printer]');
-
-if (printer?.dataset.printState === 'boot') {
+function animatePrinter(printer: HTMLElement) {
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     if (printer.dataset.printState !== 'boot') return;
 
     const tray = printer.querySelector<HTMLElement>('[data-print-tray]')!;
-    const metal = tray.querySelector('img')!;
+    const trayImage = tray.querySelector('img');
     const paper = tray.querySelector<HTMLElement>('[data-paper-feed]')!;
     const curl = paper.querySelector<SVGPathElement>('[data-paper-curl]')!;
     const edges = paper.querySelectorAll<SVGPathElement>('[data-paper-edge]');
@@ -71,7 +69,8 @@ if (printer?.dataset.printState === 'boot') {
       bitmap.src = portrait.href.baseVal;
       return bitmap.decode();
     });
-    Promise.all([metal.decode(), ...portraits]).then(() => {
+    if (trayImage) portraits.push(trayImage.decode());
+    Promise.all(portraits).then(() => {
       artworkReady = true;
       start();
     }, () => {
@@ -86,3 +85,5 @@ if (printer?.dataset.printState === 'boot') {
     };
   });
 }
+
+document.querySelectorAll<HTMLElement>('[data-photo-printer][data-print-state="boot"]').forEach(animatePrinter);
