@@ -1,31 +1,19 @@
 import { expect, test } from '@playwright/test';
 
-test('the photobooth strip draws on entry', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+test('the printed strip shows the three portraits in order and a heart', async ({ page }) => {
   await page.goto('/');
-
-  const section = page.getByRole('region', { name: 'Tira de fotomatón' });
-  const artwork = section.getByRole('img', { name: 'A&A · Tira de fotomatón' });
-  const heart = artwork.locator('[data-draw-heart]');
-  await expect(heart).toHaveCSS('opacity', '0');
-  await artwork.scrollIntoViewIfNeeded();
-  await expect(heart).toHaveCSS('opacity', '1');
-
-  const bounds = await artwork.boundingBox();
-  expect(bounds).not.toBeNull();
-  expect(bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-  expect(bounds!.height / bounds!.width).toBeCloseTo(1308 / 736, 2);
+  const printer = page.locator('[data-photo-printer]');
+  await expect(printer).toHaveAttribute('data-print-state', 'settled');
+  const strip = printer.locator('[data-paper-feed]');
+  expect(await strip.locator('image').evaluateAll(images => images.map(image => image.getAttribute('href'))))
+    .toEqual(['/fotomaton/01-confeti.webp', '/fotomaton/02-abrazo.webp', '/fotomaton/03-beso.webp']);
+  await expect(strip.locator('[data-draw-heart]')).toBeVisible();
 });
 
-test('the photobooth strip is complete immediately with reduced motion', async ({ page }) => {
+test('the three photos fit in the viewport with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-
-  const artwork = page.getByRole('img', { name: 'A&A · Tira de fotomatón' });
-  await expect(artwork.locator('[data-draw-heart]')).toHaveCSS('opacity', '1');
-  const heights = await artwork.locator('[data-draw-reveal]').evaluateAll((windows) =>
-    windows.map((window) => Number(window.getAttribute('height'))),
-  );
-  expect(heights).toHaveLength(3);
-  expect(heights.every((height) => height > 0)).toBe(true);
+  const photos = page.locator('[data-paper-feed] image');
+  await expect(photos).toHaveCount(3);
+  for (let i = 0; i < 3; i++) await expect(photos.nth(i)).toBeInViewport({ ratio: 1 });
 });
