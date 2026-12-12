@@ -1,0 +1,36 @@
+---
+import Car from './wedding-illustrations/WeddingCar.astro';
+import Glasses from './wedding-illustrations/CoupeGlasses.astro';
+---
+<h2>Antes de venir</h2>
+<article>
+  <h3>Alojamiento</h3>
+  <img src="/acuarela-castillo.webp" width="1586" height="992" loading="lazy" alt="" />
+  <p>Para reservar habitación en el Parador de Baiona, llama al <a href="tel:+34986355000">986 355 000</a> e indica que vienes a la boda de Alba y Alex.</p>
+</article>
+<article>
+  <h3>Autobús desde Vigo</h3>
+  <svg aria-hidden="true" viewBox="237 488 288 285"><Car /></svg>
+  <p>Habrá autobús desde la zona de Vigo hasta Baiona. Pide tu plaza al confirmar la asistencia. Os avisaremos de los horarios y puntos de recogida.</p>
+</article>
+<article>
+  <h3>Peluquerías en Baiona</h3>
+  <svg aria-hidden="true" viewBox="76 790 172 151"><Glasses /></svg>
+  <p>Te recomendamos reservar con antelación.</p>
+  <ul>
+    <li><strong>Estefanía</strong>Rúa Carabela A Pinta, 5<br/><a href="tel:+34986355033">986 355 033</a></li>
+    <li><strong>Corto y Cambio</strong>Marqués de Quintanar, 27<br/><a href="tel:+34986126092">986 126 092</a></li>
+    <li><strong>Tutto Estilismo</strong>Porta do Sol, 30, Sabarís<br/><a href="tel:+34986353751">986 353 751</a></li>
+  </ul>
+</article>
+<style>
+  h2,h3 { text-wrap:balance; }
+  article { margin-top:clamp(5rem,12vw,8rem); }
+  img,svg { display:block; margin:2rem auto; width:min(48vw,12rem); height:auto; }
+  img { width:min(100%,26rem); mix-blend-mode:multiply; }
+  p { max-width:35ch; margin:auto; text-wrap:pretty; font:500 1.45rem/1.35 var(--font-editorial); }
+  ul { padding:0; list-style:none; }
+  li { margin-top:2rem; }
+  strong { display:block; font:500 1.65rem/1.4 var(--font-editorial); }
+  a { display:inline-block; line-height:2.75rem; white-space:nowrap; }
+</style>

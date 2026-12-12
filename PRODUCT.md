@@ -1,6 +1,12 @@
 # A&A · Invitación digital de boda
 
+<!-- impeccable:product-schema 1 -->
+
 **Dominio configurado:** [loquepasaesquetequiero.com](https://loquepasaesquetequiero.com) · **Idioma:** español
+
+## Platform
+
+web
 
 ## Objetivo (Goal)
 
@@ -15,16 +21,14 @@ La acción principal es **«Confirma tu asistencia»**. El formulario está al f
 
 ## Contenido y experiencia (What)
 
-La web es una sola página. Desde la portada se baja por las ilustraciones hasta el formulario.
+La invitación reúne en una sola página el programa del fin de semana, la guía de viaje y el formulario. Desde la cabecera se puede ir directamente a «Celebración», «Información», «Fotomatón» o «Confirmar asistencia».
 
 | Sección | Qué muestra |
 | --- | --- |
-| Recogida de fotos | Una chapa de bienvenida y un cajetín metálico que imprime tres fotos en blanco y negro. |
-| Portada | Monograma caligráfico de A&A en marfil sobre fondo granate. |
-| Fotomatón | Tira con tres retratos ilustrados y un corazón al pie. El componente admite sustituir los retratos por fotos, pero la página actual usa los dibujos. |
-| Ilustraciones | Lámina con 14 motivos de boda dibujados a tinta rojiza sobre papel. |
-| Fotomatón ilustrado | Una versión a tinta del cajetín de bienvenida, con la misma tira de fotos y animación de impresión. |
-| Acuarela | Castillo junto al mar, presentado como acuarela del parador. Los trazos y el color revelan la imagen original. |
+| Portada | «Nos casamos», Alba y Alex, 11 de septiembre de 2027, Parador de Baiona. |
+| Nos vemos en Baiona | Horarios de preboda y boda, enlace a Faro Pequeno, acuarela del Parador y enlace al mapa. |
+| Para organizar tu viaje | Apartados desplegables sobre alojamiento, autobús desde Vigo y peluquerías en Baiona. |
+| Fotomatón | «Lo que pasa es que te quiero» y una tira de tres fotos con un corazón al pie. |
 | RSVP | Formulario, estado de envío y, tras el guardado, resumen de la respuesta con su referencia. |
 
 El diseño toma como referencia la papelería de boda: trazo a mano, textura de papel y una paleta granate y marfil. Las piezas visuales se adaptan al ancho de pantalla y se muestran completas con movimiento reducido o sin JavaScript. El formulario está en español, se puede recorrer con teclado y usa etiquetas, mensajes de error junto a los campos y avisos para lectores de pantalla. El envío requiere JavaScript y conexión con el servicio de guardado.
@@ -43,7 +47,7 @@ El diseño toma como referencia la papelería de boda: trazo a mano, textura de 
 
 ## Cómo funciona (How)
 
-1. La persona abre el enlace, se desplaza hasta **«Confirma tu asistencia»** e indica si asistirá. El formulario muestra solo los campos que corresponden a su elección.
+1. La persona pulsa **«Confirmar asistencia»** en la cabecera o se desplaza hasta el formulario e indica si asistirá. El formulario muestra solo los campos que corresponden a su elección.
 2. Al pulsar **«Enviar respuesta»**, se validan los campos, se bloquea el formulario y se envían los datos con una referencia única.
 3. Google Apps Script valida y guarda la respuesta en la pestaña `Respuestas` de Google Sheets. Registra una fila por persona y agrupa las de un mismo envío por referencia.
 4. Solo cuando el servicio confirma esa misma referencia se muestra **«¡Respuesta recibida!»**, con el resumen y la referencia. Para corregir una respuesta registrada hay que contactar con A&A: la web no permite editarla.
@@ -53,13 +57,11 @@ La página se genera con **Astro** y se publica en **GitHub Pages**. Las ilustra
 
 ## Alcance actual
 
-- La web muestra una invitación visual y recoge el RSVP. No publica fecha, horarios, dirección, mapa ni detalles del servicio de bus. La acuarela es una ilustración, no una indicación de cómo llegar.
+- La web publica el programa de ambos días y recoge una única decisión de asistencia, sin respuesta separada para la preboda.
 - Indicar que se necesita bus sirve para planificar plazas; no reserva un trayecto. Las notas de menú recogen necesidades, sin asignar un menú desde la web.
 - La organización consulta las respuestas en Google Sheets; la web no incluye un panel de administración ni un sistema de cuentas.
 
-## Datos de la boda para una futura actualización
-
-Información de referencia para incorporar a la web cuando Alba y Alex lo indiquen.
+## Datos de la boda y guía de viaje
 
 ### Boda y preboda
 
@@ -71,12 +73,6 @@ Información de referencia para incorporar a la web cuando Alba y Alex lo indiqu
 - **Alojamiento:** hay habitaciones disponibles en el Parador de Baiona. Para reservar, los invitados deben llamar al **+34 986 355 000** e indicar que la reserva es para la **boda de Alba y Alex**. El teléfono figura en la [ficha de Turismo de Galicia](https://www.turismo.gal/recurso/-/detalle/311/parador-de-baiona?langId=es_ES&tp=22&ctre=129).
 - **Autobuses:** habrá servicio desde la **zona de Vigo hasta Baiona**. Quedan por concretar los horarios y puntos de recogida.
 
-### Formulario de asistencia
-
-- Pedir el **nombre completo** y si la persona **asistirá**.
-- Si asiste, preguntar si **necesita plaza en el autobús**, si tiene **alergias, intolerancias o una dieta especial** y si **viene con acompañantes**.
-- Por cada acompañante, solicitar el **nombre completo**, las **alergias, intolerancias o dieta especial** e indicar si es **menor de edad**.
-
 ### Peluquerías en Baiona
 
 | Peluquería | Dirección | Teléfono |
@@ -86,6 +82,10 @@ Información de referencia para incorporar a la web cuando Alba y Alex lo indiqu
 | [Tutto Estilismo](https://www.paxinasgalegas.es/tutto-estilismo-232584em.html) | Porta do Sol, 30, Sabarís (Baiona) | 986 353 751 |
 
 Recomendar a los invitados que reserven cita con antelación si quieren peinarse el día de la boda.
+
+## Pendiente para una futura actualización
+
+El formulario actual no pregunta si cada acompañante es **menor de edad**. Incorporar esta pregunta queda pendiente.
 
 ## Criterios de éxito
 
